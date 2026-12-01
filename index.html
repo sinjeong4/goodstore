@@ -4,324 +4,318 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="울산 남구 신정4동 착한가게 위치와 연락처를 한눈에 보는 지도">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <meta property="og:title" content="우리 동네 착한가게 지도 · 신정4동">
 <meta property="og:description" content="매월 기부로 이웃을 돕는 신정4동 착한가게를 지도에서 찾아보세요">
 <title>신정4동 착한가게 지도</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <style>
-/* Layout: storybook strip of little shops → hall of 10-year shops → chips → soft pastel street map with drop pins → store card → list → QR to share */
+/* Layout: compact header with stats → 10-year hall (horizontal cards) → explorer (list panel + map, side by side on desktop) → store card → QR share */
 :root {
-  --bg: #f4fbf8;
-  --dots: #dcefe7;
-  --surface: #ffffff;
-  --ink: #2c3a37;
-  --muted: #6d7f7a;
-  --line: #d8ebe3;
-  --land: #fbfdf6;
-  --road: #ffffff;
-  --road-case: #e3e9dc;
-  --park: #d8f1df;
-  --label: #94a39e;
-  --c-food: #ff7e8d;
-  --c-med: #4aa7f5;
-  --c-shop: #a185ff;
-  --c-life: #2fbf9c;
-  --gold: #ffbf1f;
-  --gold-deep: #e39a00;
-  --gold-soft: #fff4cf;
-  --pink-soft: #ffe6ea;
-  --naver: #03c75a; --naver-ink: #ffffff;
-  --kakao: #fee500; --kakao-ink: #3a1d1d;
-  --focus: #1f8f74;
-  --shadow: 0 3px 0 #d6e8e0;
-  --lm-ink: #7b8a86;
-  --lm-apt: #9aa9c4; --lm-school: #f2a25c; --lm-gov: #1f9c84; --lm-market: #ff9a76; --lm-park: #67c286; --lm-mark: #9b86dc;
-  --road-big: #fff1bf; --water: #c4e6f7; --water-ink: #5a9fc4;
-  --f-display: "Jua", "Gowun Dodum", "Malgun Gothic", sans-serif;
-  --f-body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --bg: #f5f6f8; --surface: #ffffff; --ink: #191f28; --ink2: #333d4b; --muted: #6b7684; --faint: #8b95a1;
+  --line: #e5e8eb; --line2: #f2f4f6;
+  --brand: #ff6b5b; --brand-ink: #e0473a; --brand-soft: #fff1ef;
+  --land: #f3f4f1; --road: #ffffff; --road-case: #e1e4e8; --road-big: #fff1c7; --park: #dcefd9;
+  --water: #cfe5f5; --water-ink: #5b9bc7; --label: #9aa3ad;
+  --c-food: #ff7a59; --c-med: #3d8bfd; --c-shop: #8b6cf6; --c-life: #12b886;
+  --gold: #f5b400; --gold-deep: #a87700; --gold-soft: #fff7dc;
+  --naver: #03c75a; --naver-ink: #ffffff; --kakao: #fee500; --kakao-ink: #191919;
+  --focus: #3d8bfd;
+  --sh1: 0 1px 2px rgba(25, 31, 40, .04), 0 2px 10px rgba(25, 31, 40, .06);
+  --sh2: 0 8px 28px rgba(25, 31, 40, .12);
+  --lm-ink: #8b95a1;
+  --lm-apt: #a9b4c6; --lm-school: #f0a35e; --lm-gov: #20a98b; --lm-market: #ff9a76; --lm-park: #6cc28a; --lm-mark: #9b86dc;
+  --f: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #141c1a; --dots: #1d2926; --surface: #1d2724; --ink: #edf5f2; --muted: #a2b5af; --line: #2d3d39;
-    --land: #1a2421; --road: #33433f; --road-case: #222e2b; --park: #1e3a2e; --label: #8ea19b;
-    --c-food: #ff8f9c; --c-med: #6cb8f7; --c-shop: #b39dff; --c-life: #46d0ad;
-    --gold: #ffc93d; --gold-deep: #ffd76a; --gold-soft: #3a3217; --pink-soft: #3a2328;
-    --naver: #12c264; --naver-ink: #06130c; --kakao: #f5dc00; --kakao-ink: #2a1515;
-    --focus: #6fd6b4; --shadow: 0 3px 0 #0d1412;
-    --lm-ink: #9fb1ab; --lm-apt: #7f8fae; --lm-school: #e0954f; --lm-gov: #3cc0a4; --lm-market: #f08a68; --lm-park: #4fae72; --lm-mark: #a593e6;
-    --road-big: #4a4630; --water: #1f3d4d; --water-ink: #7fbfdf;
+    --bg: #101418; --surface: #1a1f25; --ink: #f2f4f6; --ink2: #d1d6db; --muted: #9aa4b0; --faint: #7e8893; --line: #2a313a; --line2: #222830;
+    --brand: #ff7b6c; --brand-ink: #ff9a8e; --brand-soft: #3a2220;
+    --land: #1c2127; --road: #2d343c; --road-case: #161a1f; --road-big: #45402b; --park: #1d3326; --water: #1b3445; --water-ink: #7fbfdf; --label: #7e8893;
+    --c-food: #ff8a6c; --c-med: #5b9dff; --c-shop: #a08aff; --c-life: #2ccb9a;
+    --gold: #ffc93d; --gold-deep: #ffd76a; --gold-soft: #3a3217;
+    --naver: #12c264; --naver-ink: #06130c; --kakao: #f5dc00; --kakao-ink: #191919; --focus: #7fb0ff;
+    --sh1: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 10px rgba(0, 0, 0, .25); --sh2: 0 8px 28px rgba(0, 0, 0, .45);
+    --lm-ink: #8e99a5; --lm-apt: #6f7d95; --lm-school: #d98f4d; --lm-gov: #33bd9e; --lm-market: #f08a68; --lm-park: #4fae72; --lm-mark: #a593e6;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #141c1a; --dots: #1d2926; --surface: #1d2724; --ink: #edf5f2; --muted: #a2b5af; --line: #2d3d39;
-  --land: #1a2421; --road: #33433f; --road-case: #222e2b; --park: #1e3a2e; --label: #8ea19b;
-  --c-food: #ff8f9c; --c-med: #6cb8f7; --c-shop: #b39dff; --c-life: #46d0ad;
-  --gold: #ffc93d; --gold-deep: #ffd76a; --gold-soft: #3a3217; --pink-soft: #3a2328;
-  --naver: #12c264; --naver-ink: #06130c; --kakao: #f5dc00; --kakao-ink: #2a1515;
-  --focus: #6fd6b4; --shadow: 0 3px 0 #0d1412;
-  --lm-ink: #9fb1ab; --lm-apt: #7f8fae; --lm-school: #e0954f; --lm-gov: #3cc0a4; --lm-market: #f08a68; --lm-park: #4fae72; --lm-mark: #a593e6;
-  --road-big: #4a4630; --water: #1f3d4d; --water-ink: #7fbfdf;
+  --bg: #101418; --surface: #1a1f25; --ink: #f2f4f6; --ink2: #d1d6db; --muted: #9aa4b0; --faint: #7e8893; --line: #2a313a; --line2: #222830;
+  --brand: #ff7b6c; --brand-ink: #ff9a8e; --brand-soft: #3a2220;
+  --land: #1c2127; --road: #2d343c; --road-case: #161a1f; --road-big: #45402b; --park: #1d3326; --water: #1b3445; --water-ink: #7fbfdf; --label: #7e8893;
+  --c-food: #ff8a6c; --c-med: #5b9dff; --c-shop: #a08aff; --c-life: #2ccb9a;
+  --gold: #ffc93d; --gold-deep: #ffd76a; --gold-soft: #3a3217;
+  --naver: #12c264; --naver-ink: #06130c; --kakao: #f5dc00; --kakao-ink: #191919; --focus: #7fb0ff;
+  --sh1: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 10px rgba(0, 0, 0, .25); --sh2: 0 8px 28px rgba(0, 0, 0, .45);
+  --lm-ink: #8e99a5; --lm-apt: #6f7d95; --lm-school: #d98f4d; --lm-gov: #33bd9e; --lm-market: #f08a68; --lm-park: #4fae72; --lm-mark: #a593e6;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body {
-  background-color: var(--bg);
-  background-image: radial-gradient(var(--dots) 1.6px, transparent 1.7px);
-  background-size: 22px 22px;
-  color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.65;
-}
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 .wrap {
-  max-width: 880px; margin: 0 auto;
-  padding-block: 18px 40px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: grid; gap: 22px;
+  max-width: 1200px; margin: 0 auto; display: grid; gap: 28px;
+  padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-.disp { font-family: var(--f-display); font-weight: 400; }
+.emo { font-family: var(--emoji); font-style: normal; line-height: 1; }
+h1, h2, h3 { margin: 0; }
 
-/* hero */
-.hero { display: grid; gap: 10px; text-align: center; justify-items: center; padding-top: 4px; }
-.tag { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 2px solid var(--line); border-radius: 999px; padding: 3px 14px; font-size: 13px; color: var(--muted); }
-h1 { font-family: var(--f-display); font-weight: 400; margin: 0; font-size: clamp(34px, 9vw, 54px); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
-h1 .hl { color: var(--c-food); position: relative; }
-h1 .hl::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: .06em; height: .28em; background: var(--pink-soft); z-index: -1; border-radius: 6px; }
-h1 { position: relative; z-index: 0; }
-.lead { margin: 0; max-width: 34em; color: var(--muted); text-wrap: pretty; }
-.town { width: 100%; max-width: 520px; height: auto; display: block; }
-@media (prefers-reduced-motion: no-preference) {
-  .town .heart { animation: float 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  .town .heart.h2 { animation-delay: -1.4s; }
-  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-}
+/* header */
+.top { display: grid; gap: 12px; }
+.org { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.org .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--brand); }
+.lead { margin: 0; color: var(--muted); max-width: 40em; text-wrap: pretty; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.stat { background: var(--surface); border-radius: 14px; padding: 10px 16px; box-shadow: var(--sh1); display: grid; min-width: 120px; }
+.stat b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12.5px; color: var(--muted); }
+.stat.gold b { color: var(--gold-deep); }
 
-/* section titles */
-.sec { display: grid; gap: 10px; }
-.sec-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 22px; }
-.sec-h small { font-family: var(--f-body); font-size: 13px; color: var(--muted); }
+/* section heads */
+.sec { display: grid; gap: 12px; }
+.sec-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.sec-h small { font-size: 13px; font-weight: 500; color: var(--muted); }
 
 /* hall of fame */
-.hall { background: var(--gold-soft); border: 2px dashed var(--gold); border-radius: 22px; padding: 16px; display: grid; gap: 12px; }
-.hall .sec-h svg { flex: none; }
-.hall-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.hall-list { list-style: none; margin: 0; padding: 2px 2px 8px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(172px, 1fr); gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; }
 .hall-card {
-  width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer;
-  background: var(--surface); border: 2px solid var(--gold); border-radius: 16px; padding: 10px 12px;
-  display: grid; gap: 2px; box-shadow: 0 3px 0 var(--gold);
+  width: 100%; height: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; scroll-snap-align: start;
+  background: var(--surface); border: 0; border-radius: 16px; padding: 14px 14px 12px; box-shadow: var(--sh1);
+  display: grid; gap: 2px; align-content: start; position: relative; overflow: hidden;
 }
+.hall-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--gold); }
 .hall-card:disabled { cursor: default; }
-.hall-card .nm { font-family: var(--f-display); font-size: 17px; line-height: 1.25; }
+.hall-card .top-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.hall-card .em { font-size: 20px; }
+.hall-card .nm { font-size: 16px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
 .hall-card .yr { font-size: 13px; color: var(--gold-deep); font-weight: 700; }
-.hall-card .sm { font-size: 12px; color: var(--muted); }
+.hall-card .sm { font-size: 12px; color: var(--faint); }
 
-/* chips */
-.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+/* explorer */
+.explorer { display: grid; gap: 16px; align-items: start; }
+.mapcol { display: grid; gap: 12px; min-width: 0; }
+.panel { background: var(--surface); border-radius: 20px; box-shadow: var(--sh1); padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.search { display: flex; align-items: center; gap: 8px; background: var(--line2); border-radius: 12px; padding: 0 12px; height: 46px; }
+.search svg { flex: none; color: var(--faint); }
+.search input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); outline: none; height: 100%; }
+.search input::placeholder { color: var(--faint); }
+.search:focus-within { box-shadow: 0 0 0 2px var(--focus); }
+.panel-h { display: flex; align-items: baseline; gap: 8px; }
+.panel-h h2 { font-size: 17px; font-weight: 800; }
+.panel-h span { font-size: 13px; color: var(--muted); }
+.empty { color: var(--muted); font-size: 14px; padding: 8px 2px; margin: 0; }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
 .chip {
-  font: inherit; font-size: 14px; cursor: pointer; border: 2px solid var(--line); background: var(--surface); color: var(--ink);
-  border-radius: 999px; padding: 5px 14px; display: inline-flex; align-items: center; gap: 7px; box-shadow: var(--shadow);
+  flex: none; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink2);
+  border-radius: 999px; height: 38px; padding: 0 14px; display: inline-flex; align-items: center; gap: 7px; box-shadow: var(--sh1);
 }
-.chip .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c, var(--ink)); }
-.chip .n { color: var(--muted); font-variant-numeric: tabular-nums; }
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); box-shadow: none; transform: translateY(2px); }
-.chip[aria-pressed="true"] .n { color: inherit; opacity: .8; }
+.chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--ink)); }
+.chip .n { color: var(--faint); font-variant-numeric: tabular-nums; font-size: 13px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .7; }
 .chip:focus-visible, .mapbtn:focus-visible, .item:focus-visible, .hall-card:focus-visible, .go:focus-visible, .copy:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* map */
-.mapbox { position: relative; border: 3px solid var(--surface); outline: 2px solid var(--line); border-radius: 26px; overflow: hidden; background: var(--land); box-shadow: 0 6px 0 var(--line); }
-#map { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 660; max-width: 100%; touch-action: none; cursor: grab; user-select: none; }
+.mapbox { position: relative; border-radius: 20px; overflow: hidden; background: var(--land); box-shadow: var(--sh1); aspect-ratio: 1 / 1.05; }
+#map { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
 #map.dragging { cursor: grabbing; }
-.mapctl { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; }
-.mapbtn { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: 400 20px/1 var(--f-display); cursor: pointer; display: grid; place-items: center; box-shadow: var(--shadow); }
-.mapbtn.wide { width: auto; border-radius: 999px; padding: 0 12px; font-size: 14px; }
-.legend { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 6px; align-items: center; background: var(--surface); border: 2px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 6px; font-size: 12px; color: var(--muted); }
-.road-label { font: 400 14px var(--f-display); fill: var(--label); paint-order: stroke; stroke: var(--land); stroke-width: 5px; pointer-events: none; letter-spacing: .05em; }
-.lm-label { font: 400 12.5px var(--f-display); fill: var(--lm-ink); paint-order: stroke; stroke: var(--land); stroke-width: 4px; pointer-events: none; }
-.lm-label.big { font-size: 15px; fill: var(--ink); stroke-width: 5px; }
-.lm .ico-w { fill: var(--land); }
+.mapctl { position: absolute; right: 12px; top: 12px; display: grid; gap: 8px; justify-items: end; }
+.zoomgrp { display: grid; background: var(--surface); border-radius: 12px; box-shadow: var(--sh1); overflow: hidden; }
+.zoomgrp .mapbtn { box-shadow: none; border-radius: 0; }
+.zoomgrp .mapbtn + .mapbtn { border-top: 1px solid var(--line); }
+.mapbtn { width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--surface); color: var(--ink); font: 500 22px/1 var(--f); cursor: pointer; display: grid; place-items: center; box-shadow: var(--sh1); }
+.mapbtn.wide { width: auto; padding: 0 14px; font-size: 13.5px; font-weight: 700; height: 38px; }
+.legend { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; align-items: center; background: var(--surface); border-radius: 999px; padding: 5px 12px 5px 8px; font-size: 12px; color: var(--muted); box-shadow: var(--sh1); max-width: calc(100% - 24px); }
+.road-label { font: 500 13px var(--f); fill: var(--label); paint-order: stroke; stroke: var(--land); stroke-width: 4px; pointer-events: none; letter-spacing: .12em; }
+.lm-label { font: 500 12px var(--f); fill: var(--lm-ink); paint-order: stroke; stroke: var(--land); stroke-width: 4px; pointer-events: none; }
+.lm-label.big { font-size: 14px; font-weight: 700; fill: var(--ink2); }
+.lm .ico-w, .far-lm .ico-w { fill: var(--land); }
 #g-lm.off { display: none; }
-#lmtoggle[aria-pressed="false"] { opacity: .55; text-decoration: line-through; }
+#lmtoggle[aria-pressed="false"] { color: var(--faint); }
+
 .pin { cursor: pointer; }
-.pin .drop { stroke: var(--surface); stroke-width: 2.5; }
-.pin .face { fill: var(--surface); }
-.pin text { font-size: 15px; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-.emo { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-style: normal; }
+.pin .ring { fill: var(--surface); stroke-width: 3; }
+.pin .tip { stroke: none; }
+.pin text.e { font-size: 16px; font-family: var(--emoji); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.pin .halo { fill: none; stroke: none; }
+.pin.sel .halo { stroke: var(--ink); stroke-width: 2.5; }
+.pin .nm-label { display: none; pointer-events: none; }
+.pin .nm-label rect { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.pin .nm-label text { font: 700 12px var(--f); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+#map.z-near .pin .nm-label, .pin.sel .nm-label { display: inline; }
+.pin.sel .nm-label rect { fill: var(--ink); stroke: var(--ink); }
+.pin.sel .nm-label text { fill: var(--surface); }
+.pin.dim { opacity: .18; }
+.pin.dim .nm-label { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .pin .bob { transition: transform .18s ease; transform-box: fill-box; transform-origin: 50% 100%; }
+  .pin:hover .bob, .pin.sel .bob { transform: scale(1.15); }
+}
+
 .wr-case { fill: none; stroke: var(--road-case); stroke-linecap: round; stroke-linejoin: round; }
 .wr { fill: none; stroke: var(--road); stroke-linecap: round; stroke-linejoin: round; }
 .wr.big { stroke: var(--road-big); }
 .river { fill: none; stroke: var(--water); stroke-linecap: round; stroke-linejoin: round; stroke-width: calc(var(--k, 1) * 12px); }
 .river.big { stroke-width: calc(var(--k, 1) * 34px); }
-.place text { font: 400 14px var(--f-display); fill: var(--label); paint-order: stroke; stroke: var(--land); stroke-width: 4px; text-anchor: middle; dominant-baseline: central; letter-spacing: .08em; }
-.place.town text { font-size: 17px; fill: var(--muted); }
-.place.river text { fill: var(--water-ink); font-size: 15px; }
-.far-lm text { font: 400 13.5px var(--f-display); fill: var(--ink); paint-order: stroke; stroke: var(--land); stroke-width: 4px; dominant-baseline: central; }
-.far-lm .ico-w { fill: var(--land); }
+.place text { font: 600 13px var(--f); fill: var(--label); paint-order: stroke; stroke: var(--land); stroke-width: 4px; text-anchor: middle; dominant-baseline: central; letter-spacing: .1em; }
+.place.town text { font-size: 15px; font-weight: 700; fill: var(--muted); }
+.place.river text { fill: var(--water-ink); font-size: 14px; }
+.far-lm text { font: 600 13px var(--f); fill: var(--ink2); paint-order: stroke; stroke: var(--land); stroke-width: 4px; dominant-baseline: central; }
 #g-far, #g-place, .cluster { display: none; }
 #map.z-mid #g-far, #map.z-mid #g-place { display: inline; }
 #map.z-mid #g-label, #map.z-mid #g-lm { display: none; }
 #map.z-far .pin.core { display: none; }
 #map.z-far .cluster { display: inline; cursor: pointer; }
-.cluster .drop { fill: var(--c-food); stroke: var(--surface); stroke-width: 2.5; }
-.cluster .face { fill: var(--surface); }
-.cluster .tag-bg { fill: var(--surface); stroke: var(--c-food); stroke-width: 2; }
-.cluster .tag-t { font: 400 14px var(--f-display); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.cluster .cnum { fill: var(--brand); stroke: var(--surface); stroke-width: 3; }
+.cluster .cnum-t { font: 800 17px var(--f); fill: #fff; text-anchor: middle; dominant-baseline: central; }
+.cluster .tag-bg { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.cluster .tag-t { font: 700 13px var(--f); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
 #g-far.off, #g-place.off { display: none !important; }
-.pin .halo { fill: none; stroke: none; }
-.pin.sel .halo { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 5 4; }
-.pin.dim { opacity: .15; }
-@media (prefers-reduced-motion: no-preference) {
-  .pin .bob { transition: transform .18s ease; transform-box: fill-box; transform-origin: 50% 100%; }
-  .pin:hover .bob, .pin.sel .bob { transform: scale(1.18); }
-  .pin.sel .halo { animation: spin 6s linear infinite; transform-box: fill-box; transform-origin: center; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-}
 
-/* card */
-.card { background: var(--surface); border: 2px solid var(--line); border-radius: 22px; padding: 16px 18px; display: grid; gap: 10px; box-shadow: 0 4px 0 var(--line); position: relative; }
-.card.gold { border-color: var(--gold); box-shadow: 0 4px 0 var(--gold); }
+/* store card */
+.card { background: var(--surface); border-radius: 20px; padding: 18px; display: grid; gap: 12px; box-shadow: var(--sh2); }
+.card.gold { box-shadow: var(--sh2), inset 0 4px 0 var(--gold); }
 .card[hidden] { display: none !important; }
-.card .badges { display: flex; gap: 6px; flex-wrap: wrap; }
-.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; border-radius: 999px; padding: 1px 10px; background: var(--bg); border: 1.5px solid var(--line); color: var(--muted); }
-.pill .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
-.pill.gold { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-deep); font-weight: 700; }
-.card h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 26px; line-height: 1.2; }
-dl.info { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; font-size: 14px; }
-dl.info dt { color: var(--muted); }
-dl.info dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-dl.info a { color: inherit; }
-.note { font-size: 13px; color: var(--muted); margin: 0; background: var(--bg); border-radius: 12px; padding: 6px 10px; }
-.gos { display: flex; flex-wrap: wrap; gap: 8px; }
-.go { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-family: var(--f-display); font-size: 15px; padding: 9px 15px; border-radius: 999px; border: 2px solid transparent; }
-.go i { font-style: normal; width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-family: Arial, sans-serif; font-weight: 900; }
+.card .head { display: flex; gap: 12px; align-items: center; }
+.card .av { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; background: color-mix(in srgb, var(--c) 14%, var(--surface)); flex: none; }
+.card h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+.card .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 3px; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 2px 9px; background: var(--line2); color: var(--muted); }
+.pill.gold { background: var(--gold-soft); color: var(--gold-deep); font-weight: 700; }
+dl.info { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 14.5px; border-top: 1px solid var(--line2); padding-top: 12px; }
+dl.info dt { color: var(--faint); }
+dl.info dd { margin: 0; min-width: 0; overflow-wrap: anywhere; color: var(--ink2); }
+dl.info a { color: var(--c-med); font-weight: 700; text-decoration: none; }
+.note { font-size: 13px; color: var(--muted); margin: 0; background: var(--line2); border-radius: 10px; padding: 8px 12px; }
+.gos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.go { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; font-size: 14.5px; font-weight: 700; height: 48px; border-radius: 12px; border: 1px solid transparent; white-space: nowrap; }
+.go i { font-style: normal; width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; font-size: 11px; font-family: Arial, sans-serif; font-weight: 900; }
 .go.naver { background: var(--naver); color: var(--naver-ink); }
 .go.naver i { background: var(--naver-ink); color: var(--naver); }
 .go.kakao { background: var(--kakao); color: var(--kakao-ink); }
 .go.kakao i { background: var(--kakao-ink); color: var(--kakao); }
 .go.google { background: var(--surface); color: var(--ink); border-color: var(--line); }
-.go.google i { background: var(--bg); color: var(--c-med); }
+.go.google i { background: var(--line2); color: var(--c-med); }
+@media (max-width: 380px) { .go { font-size: 13px; } .go i { display: none; } }
 
 /* list */
-.list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .item {
-  display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; text-align: left; width: 100%;
-  font: inherit; color: inherit; cursor: pointer; background: var(--surface); border: 2px solid var(--line);
-  border-radius: 18px; padding: 10px 12px; box-shadow: var(--shadow);
+  display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; text-align: left; width: 100%;
+  font: inherit; color: inherit; cursor: pointer; background: transparent; border: 0; border-radius: 14px; padding: 10px;
 }
-.item.gold { border-color: var(--gold); box-shadow: 0 3px 0 var(--gold); }
-.item .num { width: 34px; height: 34px; border-radius: 50% 50% 50% 8px; background: var(--surface); border: 3px solid var(--c); display: grid; place-items: center; font-size: 17px; line-height: 1; }
-.item .nm { font-family: var(--f-display); font-size: 17px; line-height: 1.3; display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.item:hover { background: var(--line2); }
+.item .num { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: color-mix(in srgb, var(--c) 14%, var(--surface)); }
+.item .nm { font-size: 16px; font-weight: 700; line-height: 1.35; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; letter-spacing: -.01em; }
+.item .ten-b { font-size: 11px; font-weight: 700; color: var(--gold-deep); background: var(--gold-soft); border-radius: 999px; padding: 1px 7px; }
 .item .sub { font-size: 13px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
-.item .since { font-size: 12px; color: var(--muted); }
-.item.gold .since { color: var(--gold-deep); font-weight: 700; }
-.item .out { display: inline-block; margin-top: 3px; font-size: 11px; border: 1.5px dashed var(--line); border-radius: 999px; padding: 0 8px; color: var(--muted); }
-.item[aria-current="true"] { border-color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
+.item .since { font-size: 12px; color: var(--faint); }
+.item .out { display: inline-block; margin-top: 3px; font-size: 11px; border-radius: 999px; padding: 1px 8px; background: var(--line2); color: var(--muted); }
+.item[aria-current="true"] { background: var(--brand-soft); }
 li[hidden] { display: none !important; }
-.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.plain li { background: var(--surface); border: 2px dashed var(--line); border-radius: 14px; padding: 6px 12px; font-size: 14px; }
-.plain li .sm { color: var(--muted); font-size: 12px; margin-left: 6px; }
-.plain li.gold { border-color: var(--gold); }
+.na { border-top: 1px solid var(--line2); padding-top: 12px; display: grid; gap: 8px; }
+.na h3 { font-size: 14px; font-weight: 700; color: var(--muted); }
+.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.plain li { background: var(--line2); border-radius: 10px; padding: 5px 10px; font-size: 13.5px; font-weight: 500; }
+.plain li .sm { color: var(--faint); font-size: 12px; margin-left: 6px; font-weight: 400; }
 
 /* share */
-.share { background: var(--surface); border: 2px solid var(--line); border-radius: 26px; padding: 18px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; box-shadow: 0 4px 0 var(--line); }
-.qr { width: 148px; height: 148px; padding: 10px; background: #fff; border-radius: 18px; border: 2px solid var(--line); display: grid; place-items: center; }
-.qr img, .qr canvas { width: 124px !important; height: 124px !important; image-rendering: pixelated; }
-.share p { margin: 0; color: var(--muted); }
-.url { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
-.url code { font-size: 13px; background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 4px 8px; overflow-wrap: anywhere; min-width: 0; user-select: all; }
-.copy { font: 400 14px var(--f-display); border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
-footer { font-size: 13px; color: var(--muted); text-align: center; display: grid; gap: 2px; }
+.share { background: var(--surface); border-radius: 20px; padding: 20px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; box-shadow: var(--sh1); }
+.qr { width: 148px; height: 148px; padding: 10px; background: #fff; border-radius: 14px; border: 1px solid var(--line); display: grid; place-items: center; }
+.qr img, .qr canvas { width: 126px !important; height: 126px !important; image-rendering: pixelated; }
+.share p { margin: 4px 0 0; color: var(--muted); }
+.url { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.url code { font: 600 14px var(--f); background: var(--line2); border-radius: 10px; padding: 8px 12px; overflow-wrap: anywhere; min-width: 0; user-select: all; }
+.copy { font: 700 14px var(--f); border: 0; background: var(--ink); color: var(--surface); border-radius: 10px; height: 38px; padding: 0 14px; cursor: pointer; }
+footer { font-size: 12.5px; color: var(--faint); text-align: center; display: grid; gap: 2px; }
+
+@media (min-width: 960px) {
+  .explorer { grid-template-columns: 380px minmax(0, 1fr); }
+  .panel { order: -1; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+  .mapbox { aspect-ratio: auto; height: min(640px, calc(100vh - 140px)); }
+}
+@media (max-width: 959px) {
+  .mapcol { order: -1; }
+  .panel .list { max-height: 520px; overflow: auto; }
+}
 @media (max-width: 560px) {
-  #map { aspect-ratio: 1000 / 1000; }
   .share { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .url { justify-content: center; }
+  .stat { min-width: 0; flex: 1; padding: 10px 12px; }
 }
 </style>
 </head>
 <body>
 
 <div class="wrap">
-  <header class="hero">
-    <span class="tag">울산 남구 신정4동 행정복지센터 · 지역사회보장협의체</span>
-    <h1>우리 동네 <span class="hl">착한가게</span> 지도</h1>
-    <svg class="town" viewBox="0 0 520 150" aria-hidden="true">
-      <defs>
-        <pattern id="st-a" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="var(--c-food)"/><rect x="8" width="8" height="10" fill="#fff"/></pattern>
-        <pattern id="st-b" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="var(--c-med)"/><rect x="8" width="8" height="10" fill="#fff"/></pattern>
-        <pattern id="st-c" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="var(--c-shop)"/><rect x="8" width="8" height="10" fill="#fff"/></pattern>
-        <pattern id="st-d" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="var(--c-life)"/><rect x="8" width="8" height="10" fill="#fff"/></pattern>
-      </defs>
-      <path d="M0 140 H520" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>
-      <g>
-        <rect x="40" y="68" width="92" height="72" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="3"/>
-        <path d="M34 66 h104 l-8 22 h-88z" fill="url(#st-a)" stroke="var(--c-food)" stroke-width="3" stroke-linejoin="round"/>
-        <rect x="56" y="100" width="26" height="40" rx="5" fill="var(--pink-soft)" stroke="var(--line)" stroke-width="2"/>
-        <rect x="92" y="100" width="26" height="20" rx="5" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
-      </g>
-      <g>
-        <rect x="160" y="50" width="86" height="90" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="3"/>
-        <path d="M154 48 h98 l-8 20 h-82z" fill="url(#st-b)" stroke="var(--c-med)" stroke-width="3" stroke-linejoin="round"/>
-        <rect x="195" y="80" width="16" height="16" rx="3" fill="var(--c-med)"/><rect x="200" y="75" width="6" height="26" rx="2" fill="#fff"/><rect x="190" y="85" width="26" height="6" rx="2" fill="#fff"/>
-        <rect x="190" y="108" width="26" height="32" rx="5" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
-      </g>
-      <g>
-        <rect x="274" y="72" width="92" height="68" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="3"/>
-        <path d="M268 70 h104 l-8 22 h-88z" fill="url(#st-c)" stroke="var(--c-shop)" stroke-width="3" stroke-linejoin="round"/>
-        <rect x="290" y="104" width="26" height="36" rx="5" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
-        <rect x="326" y="104" width="26" height="18" rx="5" fill="var(--gold-soft)" stroke="var(--line)" stroke-width="2"/>
-      </g>
-      <g>
-        <rect x="394" y="58" width="86" height="82" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="3"/>
-        <path d="M388 56 h98 l-8 20 h-82z" fill="url(#st-d)" stroke="var(--c-life)" stroke-width="3" stroke-linejoin="round"/>
-        <rect x="424" y="100" width="26" height="40" rx="5" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
-      </g>
-      <path class="heart" d="M137 22c-6-9-20-4-17 6 2 7 17 16 17 16s15-9 17-16c3-10-11-15-17-6z" fill="var(--c-food)"/>
-      <path class="heart h2" d="M372 12c-4-6-14-3-12 4 1 5 12 11 12 11s11-6 12-11c2-7-8-10-12-4z" fill="var(--gold)"/>
-    </svg>
-    <p class="lead">착한가게는 매월 매출의 일정액을 꾸준히 기부해서 어려운 이웃을 돕는 가게예요. 우리 동네 착한가게를 이용하면 나눔이 계속 이어져요!</p>
+  <header class="top">
+    <span class="org"><span class="dot"></span>울산 남구 신정4동 행정복지센터 · 지역사회보장협의체</span>
+    <h1>우리 동네 <em>착한가게</em> 지도</h1>
+    <p class="lead">착한가게는 매월 매출의 일정액을 꾸준히 기부해서 어려운 이웃을 돕는 가게예요. 우리 동네 착한가게를 이용하면 나눔이 계속 이어져요.</p>
+    <div class="stats">
+      <div class="stat"><b id="st-all"></b><span>착한가게</span></div>
+      <div class="stat gold"><b id="st-ten"></b><span>10년 넘게 나눔</span></div>
+      <div class="stat"><b id="st-yrs"></b><span>나눔 기간 합계</span></div>
+    </div>
   </header>
 
-  <section class="hall" aria-labelledby="hall-h">
+  <section class="sec" aria-labelledby="hall-h">
     <h2 class="sec-h" id="hall-h">
-      <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 20 L1 6 L9 12 L15 2 L21 12 L29 6 L27 20 Z" fill="var(--gold)" stroke="var(--gold-deep)" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="2.5" r="2" fill="var(--gold-deep)"/></svg>
+      <svg width="24" height="20" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 20 L1 6 L9 12 L15 2 L21 12 L29 6 L27 20 Z" fill="var(--gold)" stroke="var(--gold-deep)" stroke-width="2" stroke-linejoin="round"/></svg>
       10년 넘게 나눔을 이어온 가게 <small id="hall-n"></small>
     </h2>
     <ul class="hall-list" id="hall"></ul>
   </section>
 
-  <div class="sec">
-    <div class="chips" id="chips" role="group" aria-label="업종별 보기"></div>
-    <div class="mapbox">
-      <svg id="map" viewBox="0 0 1000 660" role="img" aria-label="신정4동 착한가게 위치 지도">
-        <g id="g-wide"></g><g id="g-park"></g><g id="g-case"></g><g id="g-road"></g><g id="g-label"></g><g id="g-place"></g><g id="g-lm"></g><g id="g-far"></g><g id="g-pins"></g>
-      </svg>
-      <div class="mapctl">
-        <button class="mapbtn" id="zin" type="button" aria-label="확대">+</button>
-        <button class="mapbtn" id="zout" type="button" aria-label="축소">−</button>
-        <button class="mapbtn wide" id="zreset" type="button">전체</button>
-        <button class="mapbtn wide" id="lmtoggle" type="button" aria-pressed="true">주변 장소</button>
+  <section class="explorer" aria-label="착한가게 찾기">
+    <div class="mapcol">
+      <div class="chips" id="chips" role="group" aria-label="업종별 보기"></div>
+      <div class="mapbox">
+        <svg id="map" viewBox="0 0 1000 660" role="img" aria-label="신정4동 착한가게 위치 지도">
+          <g id="g-wide"></g><g id="g-park"></g><g id="g-case"></g><g id="g-road"></g><g id="g-label"></g><g id="g-place"></g><g id="g-lm"></g><g id="g-far"></g><g id="g-pins"></g>
+        </svg>
+        <div class="mapctl">
+          <div class="zoomgrp">
+            <button class="mapbtn" id="zin" type="button" aria-label="확대">+</button>
+            <button class="mapbtn" id="zout" type="button" aria-label="축소">−</button>
+          </div>
+          <button class="mapbtn wide" id="zreset" type="button">신정4동 전체</button>
+          <button class="mapbtn wide" id="lmtoggle" type="button" aria-pressed="true">주변 장소</button>
+        </div>
+        <div class="legend"><svg width="16" height="14" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 20 L1 6 L9 12 L15 2 L21 12 L29 6 L27 20 Z" fill="var(--gold)" stroke="var(--gold-deep)" stroke-width="2" stroke-linejoin="round"/></svg>10년 넘게 나눔 · − 누르면 울산 시내까지</div>
       </div>
-      <div class="legend"><svg width="18" height="16" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 20 L1 6 L9 12 L15 2 L21 12 L29 6 L27 20 Z" fill="var(--gold)" stroke="var(--gold-deep)" stroke-width="2" stroke-linejoin="round"/></svg>왕관 = 10년 넘게 나눔 · − 누르면 울산 시내까지</div>
+      <div class="card" id="card" hidden aria-live="polite"></div>
     </div>
-    <div class="card" id="card" hidden aria-live="polite"></div>
-  </div>
 
-  <section class="sec" aria-labelledby="list-h">
-    <h2 class="sec-h" id="list-h">착한가게 목록 <small id="count"></small></h2>
-    <ul class="list" id="list"></ul>
-  </section>
-
-  <section class="sec" aria-labelledby="na-h">
-    <h2 class="sec-h" id="na-h">위치 확인 중인 착한가게 <small>주소가 확인되면 지도에 넣을게요</small></h2>
-    <ul class="plain" id="noaddr"></ul>
+    <aside class="panel">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="가게 이름·업종으로 찾기 (예: 치킨, 약국)" aria-label="가게 찾기">
+      </label>
+      <div class="panel-h"><h2>착한가게 목록</h2><span id="count"></span></div>
+      <ul class="list" id="list"></ul>
+      <p class="empty" id="empty" hidden>찾는 가게가 없어요. 다른 말로 찾아보세요.</p>
+      <div class="na">
+        <h3>위치 확인 중인 착한가게</h3>
+        <ul class="plain" id="noaddr"></ul>
+      </div>
+    </aside>
   </section>
 
   <section class="share" aria-labelledby="qr-h">
     <div class="qr" id="qr" aria-label="이 지도로 연결되는 QR 코드"></div>
     <div>
       <h2 class="sec-h" id="qr-h">휴대폰으로 보기</h2>
-      <p>휴대폰 카메라로 QR 코드를 찍으면 이 지도가 바로 열려요. 이웃에게도 알려 주세요!</p>
+      <p>휴대폰 카메라로 QR 코드를 찍으면 이 지도가 바로 열려요. 앱 설치나 로그인은 필요 없어요.</p>
       <div class="url"><code id="url"></code><button class="copy" id="copy" type="button">주소 복사</button></div>
     </div>
   </section>
@@ -335,7 +329,7 @@ footer { font-size: 13px; color: var(--muted); text-align: center; display: grid
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const SITE_RAW = "AUTO";
+const SITE_RAW = "https://sinjeong4.github.io/goodstore/";
 const SITE = SITE_RAW === "AUTO" ? location.href.split(/[?#]/)[0] : SITE_RAW;
 const STORES = [{"no":1,"name":"63쭈꾸미족발","type":"일반음식점","addr":"","tel":"","cat":null,"status":"noaddr","since":"2016-03-03"},{"no":2,"name":"남다른감자탕(신정점)","type":"일반음식점","addr":"울산광역시 남구 수암로 83","tel":"052-282-2110","cat":"음식점·카페","place":"31363861","nname":"남다른감자탕 울산신정점","lon":129.3170414,"lat":35.5299739,"link":"https://map.naver.com/p/entry/place/31363861","since":"2016-07-20","kakao":"https://place.map.kakao.com/18137302","google":"https://www.google.com/maps/search/?api=1&query=%EB%82%A8%EB%8B%A4%EB%A5%B8%EA%B0%90%EC%9E%90%ED%83%95%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C%2083"},{"no":3,"name":"등뼈감자탕","type":"일반음식점","addr":"울산광역시 남구 중앙로 90","tel":"052-227-3136","cat":"음식점·카페","place":"16458318","nname":"등뼈가 울산신정점","lon":129.3164475,"lat":35.529324,"link":"https://map.naver.com/p/entry/place/16458318","since":"2024-04-22","kakao":"https://place.map.kakao.com/14500897","google":"https://www.google.com/maps/search/?api=1&query=%EB%93%B1%EB%BC%88%EA%B0%90%EC%9E%90%ED%83%95%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%A1%9C%2090","kname":"등뼈가 신정점"},{"no":4,"name":"명성한우","type":"축산물판매업","addr":"울산광역시 남구 수암로116번길 6","tel":"010-7940-6665","cat":"판매","place":"37420782","nname":"명성한우식육점","lon":129.319548,"lat":35.5277915,"link":"https://map.naver.com/p/entry/place/37420782","since":"2023-07-26","kakao":"https://place.map.kakao.com/1244885800","google":"https://www.google.com/maps/search/?api=1&query=%EB%AA%85%EC%84%B1%ED%95%9C%EC%9A%B0%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C116%EB%B2%88%EA%B8%B8%206"},{"no":5,"name":"문경숯불","type":"일반음식점","addr":"울산광역시 남구 수암로90번길 20","tel":"052-275-2932","cat":"음식점·카페","place":"19737161","nname":"문경숯불약돌돼지","lon":129.3187393,"lat":35.5279958,"link":"https://map.naver.com/p/entry/place/19737161","since":"2023-04-13","kakao":"https://place.map.kakao.com/2084634759","google":"https://www.google.com/maps/search/?api=1&query=%EB%AC%B8%EA%B2%BD%EC%88%AF%EB%B6%88%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C90%EB%B2%88%EA%B8%B8%2020"},{"no":6,"name":"상황삼계탕","type":"일반음식점","addr":"울산광역시 남구 수암로40번길 22-23","tel":"052-275-9997","cat":"음식점·카페","place":"20569100","nname":"상황삼계탕","lon":129.31188,"lat":35.5309728,"link":"https://map.naver.com/p/entry/place/20569100","since":"2026-07-08","kakao":"https://place.map.kakao.com/10517543","google":"https://www.google.com/maps/search/?api=1&query=%EC%83%81%ED%99%A9%EC%82%BC%EA%B3%84%ED%83%95%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C40%EB%B2%88%EA%B8%B8%2022-23","kname":"상황삼계탕 고디탕"},{"no":7,"name":"신정동왕족발","type":"일반음식점","addr":"울산광역시 남구 수암로 47 1층","tel":"052-257-5050","cat":"음식점·카페","place":"16385362","nname":"신정동왕족발","lon":129.3135253,"lat":35.5313967,"link":"https://map.naver.com/p/entry/place/16385362","since":"2022-08-10","kakao":"https://place.map.kakao.com/10606349","google":"https://www.google.com/maps/search/?api=1&query=%EC%8B%A0%EC%A0%95%EB%8F%99%EC%99%95%EC%A1%B1%EB%B0%9C%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C%2047","kname":"신정동왕족발보쌈"},{"no":8,"name":"아몬드5000치킨","type":"일반음식점","addr":"울산광역시 남구 수암로22번길 4","tel":"052-257-5959","cat":"음식점·카페","place":"1780627191","nname":"아몬드치킨 신정점","lon":129.3105167,"lat":35.5313519,"link":"https://map.naver.com/p/entry/place/1780627191","since":"2024-07-25","kakao":"https://place.map.kakao.com/16832861","google":"https://www.google.com/maps/search/?api=1&query=%EC%95%84%EB%AA%AC%EB%93%9C5000%EC%B9%98%ED%82%A8%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C22%EB%B2%88%EA%B8%B8%204","kname":"아몬드치킨 신정점"},{"no":9,"name":"염서방숯불갈비","type":"일반음식점","addr":"울산광역시 남구 수암로90번길 18","tel":"052-266-0103","cat":"음식점·카페","place":"37355313","nname":"염서방숯불갈비","lon":129.3186021,"lat":35.5280508,"link":"https://map.naver.com/p/entry/place/37355313","since":"2026-04-09","kakao":"https://place.map.kakao.com/27307887","google":"https://www.google.com/maps/search/?api=1&query=%EC%97%BC%EC%84%9C%EB%B0%A9%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C90%EB%B2%88%EA%B8%B8%2018"},{"no":10,"name":"영덕회마을","type":"일반음식점","addr":"울산광역시 남구 중앙로64번길 10","tel":"052-268-5214","cat":"음식점·카페","place":"1282649544","nname":"영덕회마을","lon":129.3186166,"lat":35.5270475,"link":"https://map.naver.com/p/entry/place/1282649544","since":"2023-04-26","kakao":"https://place.map.kakao.com/207879539","google":"https://www.google.com/maps/search/?api=1&query=%EC%98%81%EB%8D%95%ED%9A%8C%EB%A7%88%EC%9D%84%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%A1%9C64%EB%B2%88%EA%B8%B8%2010"},{"no":11,"name":"초이카페","type":"휴게음식점","addr":"울산광역시 남구 수암로 49","tel":"0507-1366-6268","cat":"음식점·카페","place":"1038766175","nname":"초이카페","lon":129.3136819,"lat":35.5312124,"link":"https://map.naver.com/p/entry/place/1038766175","since":"2026-08-24","kakao":"https://place.map.kakao.com/1155766590","google":"https://www.google.com/maps/search/?api=1&query=%EC%B4%88%EC%9D%B4%EC%B9%B4%ED%8E%98%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C%2049"},{"no":12,"name":"촌당","type":"일반음식점","addr":"울산광역시 남구 수암로90번길 23","tel":"052-266-9289","cat":"음식점·카페","place":"21475273","nname":"촌당숯불생고기","lon":129.3191988,"lat":35.5280089,"link":"https://map.naver.com/p/entry/place/21475273","since":"2016-03-03","kakao":"https://place.map.kakao.com/8098531","google":"https://www.google.com/maps/search/?api=1&query=%EC%B4%8C%EB%8B%B9%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C90%EB%B2%88%EA%B8%B8%2023","kname":"촌당 본점"},{"no":13,"name":"태화강민물장어","type":"일반음식점","addr":"울산광역시 남구 수암로53번길 3","tel":"052-269-0592","cat":"음식점·카페","place":"1143568759","nname":"태화강민물장어","lon":129.3139389,"lat":35.5313719,"link":"https://map.naver.com/p/entry/place/1143568759","since":"2023-07-28","kakao":"https://place.map.kakao.com/317913558","google":"https://www.google.com/maps/search/?api=1&query=%ED%83%9C%ED%99%94%EA%B0%95%EB%AF%BC%EB%AC%BC%EC%9E%A5%EC%96%B4%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C53%EB%B2%88%EA%B8%B8%203"},{"no":14,"name":"홍시아구찜","type":"일반음식점","addr":"울산광역시 남구 수암로40번길 16","tel":"052-242-1007","cat":"음식점·카페","place":"1418278152","nname":"홍시아구찜","lon":129.3110916,"lat":35.5307713,"link":"https://map.naver.com/p/entry/place/1418278152","since":"2023-09-13","kakao":"https://place.map.kakao.com/33693758","google":"https://www.google.com/maps/search/?api=1&query=%ED%99%8D%EC%8B%9C%EC%95%84%EA%B5%AC%EC%B0%9C%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C40%EB%B2%88%EA%B8%B8%2016"},{"no":15,"name":"시골여행","type":"일반음식점","addr":"울산광역시 남구 수암로116번길 14","tel":"0507-1330-5954","cat":"음식점·카페","place":"1454146797","nname":"시골여행 수암점","lon":129.3190817,"lat":35.5273494,"link":"https://map.naver.com/p/entry/place/1454146797","since":"2023-04-13","kakao":"https://place.map.kakao.com/16256944","google":"https://www.google.com/maps/search/?api=1&query=%EC%8B%9C%EA%B3%A8%EC%97%AC%ED%96%89%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C116%EB%B2%88%EA%B8%B8%2014"},{"no":16,"name":"참조은내과","type":"의원","addr":"울산광역시 남구 수암로 113","tel":"052-273-7800","cat":"병원·약국","place":"11875979","nname":"참조은내과의원","lon":129.3200348,"lat":35.5288334,"link":"https://map.naver.com/p/entry/place/11875979","since":"2023-04-26","kakao":"https://place.map.kakao.com/11713092","google":"https://www.google.com/maps/search/?api=1&query=%EC%B0%B8%EC%A1%B0%EC%9D%80%EB%82%B4%EA%B3%BC%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C%20113"},{"no":17,"name":"㈜울산가설산업","type":"도·소매업","addr":"울산광역시 남구 수암로54번길 6","tel":"052-275-3836","cat":"판매","place":"13106473","nname":"울산가설산업","lon":129.313722,"lat":35.5304781,"link":"https://map.naver.com/p/entry/place/13106473","since":"2016-07-20","kakao":"https://place.map.kakao.com/9275038","google":"https://www.google.com/maps/search/?api=1&query=%EC%9A%B8%EC%82%B0%EA%B0%80%EC%84%A4%EC%82%B0%EC%97%85%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C54%EB%B2%88%EA%B8%B8%206"},{"no":18,"name":"울산전기철물","type":"도·소매업","addr":"울산광역시 남구 신정동 1745-11","tel":"052-273-8832","cat":"판매","place":"1780369932","nname":"울산전기철물","lon":129.3196653,"lat":35.5279574,"link":"https://map.naver.com/p/entry/place/1780369932","since":"2019-02-26","kakao":"https://map.kakao.com/link/search/%EC%9A%B8%EC%82%B0%EC%A0%84%EA%B8%B0%EC%B2%A0%EB%AC%BC%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%8B%A0%EC%A0%95%EB%8F%99%201745-11","google":"https://www.google.com/maps/search/?api=1&query=%EC%9A%B8%EC%82%B0%EC%A0%84%EA%B8%B0%EC%B2%A0%EB%AC%BC%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%8B%A0%EC%A0%95%EB%8F%99%201745-11"},{"no":19,"name":"우성태권도장","type":"체육시설업","addr":"울산광역시 남구 수암로 75 3층,4층","tel":"052-256-8484","cat":"생활·기타","place":"36913138","nname":"우성태권도장","lon":129.3164446,"lat":35.5302815,"link":"https://map.naver.com/p/entry/place/36913138","since":"2016-09-19","kakao":"https://place.map.kakao.com/459484098","google":"https://www.google.com/maps/search/?api=1&query=%EC%9A%B0%EC%84%B1%ED%83%9C%EA%B6%8C%EB%8F%84%EC%9E%A5%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C%2075"},{"no":20,"name":"우리새마을금고","type":"금융 및 보험업","addr":"울산광역시 남구 수암로 56","tel":"052-257-6461","cat":"생활·기타","place":"13405955","nname":"우리새마을금고 본점","lon":129.3140818,"lat":35.5306814,"link":"https://map.naver.com/p/entry/place/13405955","since":"2021-01-11","kakao":"https://place.map.kakao.com/15846959","google":"https://www.google.com/maps/search/?api=1&query=%EC%9A%B0%EB%A6%AC%EC%83%88%EB%A7%88%EC%9D%84%EA%B8%88%EA%B3%A0%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C%2056"},{"no":21,"name":"안철우한의원","type":"한의원","addr":"울산광역시 남구 수암로 58, 2층","tel":"052-266-1222","cat":"병원·약국","lon":129.3142497,"lat":35.5306255,"approx":"건물","link":"https://map.naver.com/p/search/%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C%2058","since":"2016-07-20","kakao":"https://map.kakao.com/link/search/%EC%95%88%EC%B2%A0%EC%9A%B0%ED%95%9C%EC%9D%98%EC%9B%90%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C%2058","google":"https://www.google.com/maps/search/?api=1&query=%EC%95%88%EC%B2%A0%EC%9A%B0%ED%95%9C%EC%9D%98%EC%9B%90%20%EC%9A%B8%EC%82%B0%20%EB%82%A8%EA%B5%AC","approxNote":"네이버·카카오에는 업소 정보가 없어 건물 주소로 연결합니다. 구글 지도에는 등록되어 있습니다."},{"no":22,"name":"신정4동어린이집","type":"국공립어린이집","addr":"울산광역시 남구 대암로 11","tel":"052-227-3453","cat":"생활·기타","place":"16457150","nname":"신정4동어린이집","lon":129.317217,"lat":35.530784,"link":"https://map.naver.com/p/entry/place/16457150","since":"2023-07-26","kakao":"https://place.map.kakao.com/9175113","google":"https://www.google.com/maps/search/?api=1&query=%EC%8B%A0%EC%A0%954%EB%8F%99%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%A7%91%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%8C%80%EC%95%94%EB%A1%9C%2011"},{"no":23,"name":"시장약국","type":"도·소매업","addr":"울산광역시 남구 수암로 118","tel":"052-227-2243","cat":"병원·약국","place":"31455051","nname":"시장약국","lon":129.3202017,"lat":35.5280925,"link":"https://map.naver.com/p/entry/place/31455051","since":"2023-08-25","kakao":"https://place.map.kakao.com/16491940","google":"https://www.google.com/maps/search/?api=1&query=%EC%8B%9C%EC%9E%A5%EC%95%BD%EA%B5%AD%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C%20118"},{"no":24,"name":"㈜시민교통","type":"운송업","addr":"울산광역시 남구 두왕로190번길 77","tel":"052-256-5606","cat":"생활·기타","place":"508374092","nname":"시민교통","lon":129.3177873,"lat":35.5146144,"link":"https://map.naver.com/p/entry/place/508374092","since":"2019-04-28","kakao":"https://place.map.kakao.com/786061690","google":"https://www.google.com/maps/search/?api=1&query=%EC%8B%9C%EB%AF%BC%EA%B5%90%ED%86%B5%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%91%90%EC%99%95%EB%A1%9C190%EB%B2%88%EA%B8%B8%2077"},{"no":25,"name":"수암완구","type":"복권 발행 및 판매업","addr":"울산광역시 남구 수암로 118","tel":"052-275-6832","cat":"판매","place":"36888854","nname":"수암완구","lon":129.3202001,"lat":35.5280763,"link":"https://map.naver.com/p/entry/place/36888854","since":"2024-01-17","kakao":"https://place.map.kakao.com/16640537","google":"https://www.google.com/maps/search/?api=1&query=%EC%88%98%EC%95%94%EC%99%84%EA%B5%AC%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C%20118"},{"no":26,"name":"서라벌쇼핑센타","type":"도·소매업","addr":"울산광역시 남구 수암로116번길 14","tel":"052-271-4422","cat":"판매","lon":129.3190817,"lat":35.5273493,"approx":"건물","link":"https://map.naver.com/p/search/%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C116%EB%B2%88%EA%B8%B8%2014","since":"2023-07-26","kakao":"https://place.map.kakao.com/8433828","google":"https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EB%9D%BC%EB%B2%8C%EC%87%BC%ED%95%91%EC%84%BC%ED%83%80%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C116%EB%B2%88%EA%B8%B8%2014","kname":"서라벌쇼핑","approxNote":"네이버 지도에는 업소 정보가 없어 건물 주소로 연결합니다. 카카오맵에는 ‘서라벌쇼핑’으로 등록되어 있습니다."},{"no":27,"name":"미래의원","type":"의원","addr":"울산광역시 남구 수암로 138 울산스퀘어 7층","tel":"0507-1495-0062","cat":"병원·약국","place":"1755014799","nname":"미래의원","lon":129.3219771,"lat":35.5270563,"link":"https://map.naver.com/p/entry/place/1755014799","since":"2021-05-17","kakao":"https://place.map.kakao.com/2125510089","google":"https://www.google.com/maps/search/?api=1&query=%EB%AF%B8%EB%9E%98%EC%9D%98%EC%9B%90%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C%20138"},{"no":28,"name":"만민철물","type":"도·소매업","addr":"울산광역시 남구 수암로 58","tel":"0507-1302-3778","cat":"판매","place":"1574789322","nname":"만민철물","lon":129.3142497,"lat":35.5306255,"link":"https://map.naver.com/p/entry/place/1574789322","since":"2016-07-20","kakao":"https://place.map.kakao.com/591054016","google":"https://www.google.com/maps/search/?api=1&query=%EB%A7%8C%EB%AF%BC%EC%B2%A0%EB%AC%BC%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C%2058"},{"no":29,"name":"디유모터스","type":"자동차 전문 수리업","addr":"울산광역시 남구 돋질로 367","tel":"052-272-7735","cat":"생활·기타","place":"35495141","nname":"디유모터스","lon":129.3450711,"lat":35.5439403,"link":"https://map.naver.com/p/entry/place/35495141","since":"2020-03-27","kakao":"https://place.map.kakao.com/541694553","google":"https://www.google.com/maps/search/?api=1&query=%EB%94%94%EC%9C%A0%EB%AA%A8%ED%84%B0%EC%8A%A4%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%8F%8B%EC%A7%88%EB%A1%9C%20367"},{"no":30,"name":"㈜대원전기","type":"","addr":"","tel":"","cat":null,"status":"noaddr","since":"2019-04-29"},{"no":31,"name":"경주상회","type":"도·소매업","addr":"울산광역시 남구 수암로116번길 6 1층","tel":"052-275-6542","cat":"판매","place":"1399060696","nname":"경주상회","lon":129.3196755,"lat":35.5279833,"link":"https://map.naver.com/p/entry/place/1399060696","since":"2023-07-26","kakao":"https://place.map.kakao.com/15347837","google":"https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EC%A3%BC%EC%83%81%ED%9A%8C%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%95%94%EB%A1%9C116%EB%B2%88%EA%B8%B8%206"},{"no":32,"name":"경남산업개발","type":"","addr":"","tel":"","cat":null,"status":"noaddr","since":"2020-03-31"},{"no":33,"name":"강남비뇨기과","type":"의원","addr":"울산광역시 남구 삼산로 26 공업탑 하트랜드 2층 202호, 203호","tel":"052-261-3200","cat":"병원·약국","place":"1385151604","nname":"강남비뇨기과의원","lon":129.31088,"lat":35.5326916,"link":"https://map.naver.com/p/entry/place/1385151604","since":"2016-03-03","kakao":"https://place.map.kakao.com/12624791","google":"https://www.google.com/maps/search/?api=1&query=%EA%B0%95%EB%82%A8%EB%B9%84%EB%87%A8%EA%B8%B0%EA%B3%BC%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%82%B0%EB%A1%9C%2026","kname":"강남비뇨기과의원 울산"},{"no":34,"name":"㈜야정","type":"제조업","addr":"울산광역시 울주군 청량읍 처용산업4길 14-5","tel":"052-260-5755","cat":"생활·기타","place":"11659497","nname":"야정","lon":129.3286503,"lat":35.4737453,"link":"https://map.naver.com/p/entry/place/11659497","since":"2016-07-20","kakao":"https://place.map.kakao.com/1920324173","google":"https://www.google.com/maps/search/?api=1&query=%EC%95%BC%EC%A0%95%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%9A%B8%EC%A3%BC%EA%B5%B0%20%EC%B2%AD%EB%9F%89%EC%9D%8D%20%EC%B2%98%EC%9A%A9%EC%82%B0%EC%97%854%EA%B8%B8%2014-5"},{"no":35,"name":"정관암","type":"절","addr":"울산광역시 울주군 삼동면 대밭길","tel":"","cat":"생활·기타","lon":129.1814786,"lat":35.5223301,"link":"https://map.naver.com/p/search/%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%9A%B8%EC%A3%BC%EA%B5%B0%20%EC%82%BC%EB%8F%99%EB%A9%B4%20%EB%8C%80%EB%B0%AD%EA%B8%B8%20118","since":"2024-01-17","kakao":"https://place.map.kakao.com/931441601","google":"https://www.google.com/maps/search/?api=1&query=%EC%A0%95%EA%B4%80%EC%95%94%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%9A%B8%EC%A3%BC%EA%B5%B0%20%EC%82%BC%EB%8F%99%EB%A9%B4%20%EB%8C%80%EB%B0%AD%EA%B8%B8","addrNote":"카카오맵 기준 주소: 대밭길 118","approx":null}];
 const ROADS = [{"hw":"primary","name":"두왕로","g":[[129.31265,35.52218],[129.31264,35.52227],[129.31261,35.52249],[129.31256,35.52266],[129.31253,35.52276],[129.31248,35.52294],[129.31248,35.52295],[129.31245,35.52304],[129.31234,35.52322],[129.31219,35.52349],[129.31208,35.52367],[129.312,35.52383],[129.31189,35.52403],[129.31178,35.52421],[129.3117,35.52436],[129.31162,35.5245],[129.3116,35.52455],[129.31158,35.52459],[129.31092,35.52576],[129.31066,35.52625],[129.31039,35.52676],[129.30999,35.52747],[129.30993,35.52758],[129.30991,35.52761],[129.30981,35.52779],[129.30974,35.52795],[129.30964,35.52818],[129.30954,35.52841],[129.30941,35.52867],[129.30927,35.52893],[129.30914,35.52917],[129.309,35.52943],[129.30888,35.52964],[129.30879,35.52983],[129.30865,35.53009],[129.30855,35.53029],[129.30842,35.53053],[129.30825,35.53085],[129.30812,35.53109]]},{"hw":"residential","name":"중앙로128번길","g":[[129.31503,35.53268],[129.31574,35.53287],[129.31616,35.53298],[129.31623,35.533],[129.31705,35.5332],[129.31762,35.53334],[129.31843,35.53354]]},{"hw":"residential","name":"삼산로122번길","g":[[129.32194,35.53245],[129.32166,35.53321],[129.32127,35.53427],[129.32101,35.53503],[129.32078,35.53562]]},{"hw":"residential","name":"삼산로94번길","g":[[129.31791,35.53486],[129.31815,35.53428],[129.31843,35.53354],[129.31877,35.53265],[129.31884,35.53248],[129.31893,35.53224]]},{"hw":"tertiary","name":"삼산로82번길","g":[[129.3174,35.53243],[129.31723,35.53285],[129.31715,35.53304],[129.3171,35.53312],[129.31705,35.5332],[129.31696,35.53339],[129.31689,35.53356],[129.31689,35.53359],[129.31676,35.53392],[129.31653,35.5345]]},{"hw":"residential","name":"수암로129번길","g":[[129.32133,35.52788],[129.32138,35.52794],[129.32151,35.52814],[129.32168,35.52839],[129.32195,35.52878],[129.32214,35.52906],[129.32217,35.5291],[129.3222,35.52914],[129.32228,35.52926],[129.32282,35.52996],[129.32338,35.53069]]},{"hw":"residential","name":"신정로17번길","g":[[129.31884,35.53248],[129.32029,35.53285],[129.32166,35.53321],[129.32274,35.53349]]},{"hw":"residential","name":"도산로77번길","g":[[129.32487,35.53225],[129.32439,35.53347],[129.32426,35.53381],[129.3242,35.53396],[129.32414,35.53411]]},{"hw":"tertiary","name":"대암로","g":[[129.32338,35.53069],[129.32254,35.53108],[129.3221,35.53123],[129.32176,35.53131],[129.32141,35.53136],[129.32109,35.53136],[129.32096,35.53134],[129.32072,35.53131],[129.32029,35.53122],[129.32025,35.53122],[129.31949,35.53107],[129.3191,35.531],[129.31871,35.53091],[129.31869,35.53091],[129.31793,35.53074],[129.31764,35.53068],[129.3171,35.53057],[129.31666,35.53048],[129.3161,35.53037],[129.31592,35.53032]]},{"hw":"tertiary","name":"신남로","g":[[129.31327,35.52246],[129.3133,35.52249],[129.31354,35.52278],[129.31359,35.52284],[129.31374,35.52302],[129.3138,35.52313],[129.31385,35.52321],[129.31393,35.52337],[129.31404,35.52381],[129.31415,35.52424],[129.31418,35.5244],[129.31421,35.5245],[129.31418,35.52527]]},{"hw":"residential","name":"중앙로64번길","g":[[129.31722,35.52705],[129.31734,35.52705],[129.31787,35.52705],[129.31804,35.52705],[129.31816,35.52709],[129.31825,35.52712],[129.31829,35.52718],[129.31834,35.52722],[129.31855,35.52714],[129.31906,35.52696]]},{"hw":"residential","g":[[129.32407,35.52819],[129.32469,35.52884],[129.3253,35.52909],[129.32536,35.52911]]},{"hw":"residential","name":"삼산로108번길","g":[[129.32054,35.5322],[129.32029,35.53285],[129.32016,35.53323],[129.31988,35.53391],[129.31959,35.53467],[129.31936,35.53524]]},{"hw":"residential","g":[[129.31594,35.53233],[129.31574,35.53287]]},{"hw":"residential","g":[[129.32228,35.52926],[129.32329,35.52882],[129.32337,35.52878],[129.32344,35.52875],[129.3235,35.52873],[129.32397,35.52817],[129.324,35.52815],[129.32404,35.52816],[129.32407,35.52819]]},{"hw":"residential","name":"신정로37번길","g":[[129.32101,35.53503],[129.31959,35.53467],[129.31815,35.53428],[129.31676,35.53392]]},{"hw":"secondary","name":"도산로","g":[[129.32346,35.53189],[129.32334,35.53196],[129.32324,35.53202],[129.32306,35.53213],[129.32279,35.53231],[129.32257,35.53239],[129.32233,35.53244],[129.3221,35.53245],[129.32194,35.53245],[129.32164,35.53242],[129.32054,35.5322],[129.32013,35.53211],[129.31996,35.53211],[129.3198,35.53213],[129.31963,35.53214],[129.31893,35.53224],[129.31839,35.53233],[129.31787,35.53242],[129.31782,35.53242],[129.31759,35.53244],[129.31749,35.53244],[129.3174,35.53243],[129.31715,35.53242],[129.31679,35.53243],[129.31639,35.53239],[129.31594,35.53233],[129.31543,35.53224],[129.31525,35.53216]]},{"hw":"residential","name":"삼산로67번길","g":[[129.31347,35.53831],[129.31367,35.5378],[129.314,35.53696],[129.31433,35.5361],[129.3147,35.53521],[129.31507,35.53427]]},{"hw":"residential","name":"삼산로9번길","g":[[129.30858,35.53363],[129.30877,35.53317]]},{"hw":"residential","name":"중앙로151번길","g":[[129.3136,35.53443],[129.31251,35.53415]]},{"hw":"residential","name":"삼산로19번길","g":[[129.31002,35.53295],[129.30982,35.53343],[129.30962,35.5339]]},{"hw":"residential","name":"삼산로9번길","g":[[129.30982,35.53343],[129.30877,35.53317]]},{"hw":"residential","name":"삼산로29번길","g":[[129.3107,35.53419],[129.31053,35.53464],[129.3104,35.53496],[129.31031,35.53518]]},{"hw":"residential","name":"봉월로14번길","g":[[129.31391,35.53551],[129.31323,35.53535],[129.31216,35.53507],[129.31108,35.53478],[129.31053,35.53464],[129.30944,35.53435],[129.3084,35.53408],[129.30705,35.5337]]},{"hw":"residential","name":"봉월로8번길","g":[[129.30721,35.53326],[129.30803,35.53349]]},{"hw":"tertiary","name":"대공원로","g":[[129.30895,35.53123],[129.30882,35.53119],[129.30861,35.53115],[129.30832,35.53107]]},{"hw":"tertiary","name":"수암로128번길","g":[[129.31982,35.52461],[129.31991,35.52486],[129.31993,35.52491],[129.31996,35.52499],[129.32011,35.52535],[129.32012,35.52538],[129.32017,35.52546],[129.32028,35.52567],[129.32033,35.5258],[129.3204,35.52595],[129.32046,35.52609],[129.32047,35.5261],[129.32067,35.52655],[129.32073,35.52667],[129.32082,35.52688],[129.32092,35.52709],[129.32096,35.52718],[129.32113,35.52754],[129.32122,35.52771],[129.32124,35.52773],[129.32127,35.52779],[129.32133,35.52788]]},{"hw":"residential","name":"삼산로46번길","g":[[129.31275,35.53352],[129.31295,35.533],[129.31314,35.53251],[129.3133,35.53212]]},{"hw":"residential","name":"두왕로318번길","g":[[129.31044,35.53075],[129.31014,35.53071],[129.30913,35.53059]]},{"hw":"residential","g":[[129.31553,35.52606],[129.31533,35.52668]]},{"hw":"residential","g":[[129.31431,35.53172],[129.31427,35.53169],[129.3141,35.53147],[129.31404,35.53135],[129.31401,35.53122],[129.31399,35.5311],[129.31398,35.53102],[129.31396,35.5309]]},{"hw":"residential","name":"두왕로272번길","g":[[129.31281,35.52732],[129.31271,35.52767],[129.31264,35.52815],[129.31261,35.52831],[129.31257,35.52853],[129.31195,35.52842],[129.31175,35.52838]]},{"hw":"residential","name":"수암로54번길","g":[[129.31392,35.53072],[129.3138,35.53037],[129.31371,35.52999],[129.3137,35.52979],[129.3137,35.52909],[129.31437,35.52766],[129.31475,35.52657],[129.31496,35.52587],[129.31509,35.52543],[129.3151,35.52513],[129.31509,35.52483],[129.31508,35.5244]]},{"hw":"residential","g":[[129.31492,35.53296],[129.31442,35.53285],[129.31424,35.5328]]},{"hw":"residential","name":"수암로22번길","g":[[129.31023,35.52976],[129.31022,35.52979],[129.31022,35.52982],[129.31033,35.53025],[129.31034,35.5303],[129.31044,35.53075]]},{"hw":"residential","g":[[129.31755,35.53205],[129.3174,35.53243]]},{"hw":"residential","name":"수암로103번길","g":[[129.31793,35.53074],[129.31794,35.53053],[129.31797,35.53045],[129.31803,35.53037],[129.31833,35.52993],[129.31852,35.52966],[129.31873,35.52935],[129.31883,35.5292],[129.31885,35.52914],[129.31886,35.52909],[129.31885,35.52904],[129.31883,35.529]]},{"hw":"residential","name":"수암로","g":[[129.30985,35.53188],[129.30954,35.53269]]},{"hw":"residential","name":"수암로43번길","g":[[129.31507,35.53258],[129.31454,35.53197]]},{"hw":"residential","name":"두왕로322번길","g":[[129.30942,35.53004],[129.30937,35.53014],[129.30913,35.53059],[129.30893,35.53104]]},{"hw":"residential","name":"수암로115번길","g":[[129.32096,35.52971],[129.32091,35.52964],[129.3209,35.52963],[129.32072,35.52937],[129.32053,35.52909],[129.32046,35.52898],[129.32034,35.52882],[129.32031,35.52873],[129.32015,35.52849],[129.3201,35.52843],[129.32002,35.52835]]},{"hw":"residential","name":"중앙로137번길","g":[[129.31404,35.53329],[129.31295,35.533],[129.31135,35.53255],[129.31027,35.53229]]},{"hw":"residential","name":"삼산로20번길","g":[[129.31047,35.53178],[129.31027,35.53229],[129.31007,35.53282]]},{"hw":"residential","g":[[129.31509,35.52543],[129.31537,35.52546],[129.31545,35.52546],[129.31564,35.52545],[129.3157,35.52544],[129.3159,35.52538],[129.31593,35.52537],[129.31597,35.52534],[129.31609,35.5252],[129.31626,35.52499]]},{"hw":"residential","name":"중앙로75번길","g":[[129.31673,35.52815],[129.31596,35.52799],[129.31512,35.5278],[129.31493,35.52777],[129.31468,35.52772],[129.31437,35.52766],[129.31359,35.52751],[129.31339,35.52747]]},{"hw":"residential","name":"삼산로30번길","g":[[129.31173,35.53158],[129.31135,35.53255],[129.31113,35.5331]]},{"hw":"residential","name":"삼산로56번길","g":[[129.31454,35.53197],[129.31424,35.5328],[129.31404,35.53329],[129.31385,35.53381]]},{"hw":"residential","name":"수암로33번길","g":[[129.31424,35.5328],[129.3137,35.53239],[129.3133,35.53212],[129.31217,35.53165],[129.31204,35.53153]]},{"hw":"residential","name":"수암로155번길","g":[[129.32402,35.5269],[129.32403,35.52717],[129.32402,35.52725],[129.32289,35.5285],[129.32284,35.52854],[129.32276,35.5286],[129.32267,35.52864],[129.32257,35.52868],[129.32245,35.52871],[129.32231,35.52875],[129.32195,35.52878]]},{"hw":"tertiary","name":"수암로40번길","g":[[129.31225,35.53112],[129.31199,35.53083],[129.3119,35.53074],[129.31181,35.53067],[129.31168,35.53062],[129.3116,35.53061],[129.31149,35.53061],[129.31133,35.53062],[129.3112,35.53064],[129.31109,35.53066],[129.31092,35.53076],[129.31072,35.53095],[129.31053,35.53114]]},{"hw":"secondary","g":[[129.32385,35.53126],[129.32389,35.53124],[129.32392,35.53124],[129.32397,35.53125],[129.32402,35.53127],[129.32404,35.5313],[129.32405,35.53134],[129.32405,35.53138],[129.32404,35.5314],[129.32401,35.53142],[129.32399,35.53144]]},{"hw":"unclassified","g":[[129.32379,35.53119],[129.32385,35.53126]]},{"hw":"unclassified","g":[[129.32367,35.53105],[129.32379,35.53119]]},{"hw":"tertiary","name":"신남로","g":[[129.31339,35.52747],[129.31318,35.52837],[129.31307,35.5291],[129.31301,35.53001],[129.31301,35.53011],[129.31327,35.53092]]},{"hw":"residential","name":"두왕로272번길","g":[[129.31339,35.52747],[129.31281,35.52732],[129.31223,35.52719],[129.3122,35.52718],[129.31168,35.52706],[129.3116,35.52703],[129.31157,35.52702]]},{"hw":null,"park":true,"name":"울산대공원","g":[[129.30583,35.52846],[129.30545,35.52791],[129.30577,35.5271],[129.30676,35.52646],[129.30607,35.52616],[129.30475,35.52632],[129.30394,35.52674],[129.30388,35.52772],[129.30439,35.52852],[129.3044,35.52881],[129.30339,35.52866],[129.30109,35.52758],[129.29786,35.52677],[129.29634,35.52667],[129.2947,35.52652],[129.29332,35.52569],[129.29253,35.5256],[129.29193,35.52556],[129.2916,35.52601],[129.29036,35.52561],[129.29013,35.52585],[129.28982,35.52576],[129.28943,35.52504],[129.28893,35.52487],[129.28766,35.52583],[129.28756,35.5259],[129.28627,35.52701],[129.28623,35.52721],[129.286,35.52726],[129.28579,35.52721],[129.28522,35.52733],[129.28467,35.52744],[129.2842,35.5274],[129.28355,35.52754],[129.28323,35.52766],[129.28268,35.5277],[129.28245,35.52758],[129.28237,35.52718],[129.28261,35.52697],[129.28253,35.52686],[129.28158,35.52723],[129.28058,35.52762],[129.27803,35.52927],[129.27746,35.52937],[129.27675,35.52978],[129.27606,35.53004],[129.27603,35.53024],[129.27604,35.53039],[129.27607,35.53052],[129.27621,35.53059],[129.27628,35.53059],[129.27642,35.53048],[129.27635,35.53022],[129.27726,35.52988],[129.27755,35.52984],[129.27886,35.52933],[129.27975,35.52881],[129.28075,35.52859],[129.28132,35.52826],[129.28139,35.52837],[129.27904,35.53206],[129.27944,35.5322],[129.28158,35.52999],[129.28326,35.52971],[129.28447,35.52978],[129.28538,35.53047],[129.28549,35.53067],[129.28597,35.53151],[129.28599,35.53222],[129.286,35.53249],[129.28676,35.53252],[129.2875,35.53207],[129.28872,35.53245],[129.28964,35.53319],[129.28968,35.53323],[129.29091,35.53302],[129.29156,35.53287],[129.29183,35.53275],[129.29205,35.53265],[129.29231,35.53257],[129.29225,35.53249],[129.29199,35.53258],[129.29189,35.53255],[129.29176,35.53247],[129.29161,35.53216],[129.29164,35.53158],[129.29216,35.53139],[129.29312,35.53186],[129.29363,35.53174],[129.29458,35.53077],[129.29492,35.53028],[129.29519,35.52975],[129.29673,35.52921],[129.2979,35.52888],[129.29898,35.52857],[129.30024,35.52894],[129.30088,35.52952],[129.30186,35.52962],[129.30266,35.52986],[129.30314,35.53026],[129.30419,35.52993],[129.30553,35.53004],[129.30679,35.53027],[129.30801,35.5308],[129.30838,35.53004],[129.30786,35.52989],[129.30776,35.52996],[129.30745,35.52989],[129.30741,35.52988],[129.30732,35.52971],[129.30734,35.5296],[129.30699,35.52928],[129.30637,35.52886],[129.30638,35.52832],[129.30699,35.52757],[129.30666,35.52742],[129.30583,35.52846]]},{"hw":null,"park":true,"name":"어울공원","g":[[129.32423,35.53204],[129.32473,35.53177],[129.32515,35.53187],[129.32501,35.53224],[129.32498,35.53223],[129.32423,35.53204]]},{"hw":null,"park":true,"name":"동평공원","g":[[129.32404,35.535],[129.32435,35.53416],[129.32397,35.53407],[129.32365,35.5349],[129.32404,35.535]]},{"hw":null,"park":true,"name":"느티공원","g":[[129.31965,35.53305],[129.32014,35.53318],[129.32026,35.53286],[129.31978,35.53274],[129.31965,35.53305]]},{"hw":null,"park":true,"name":"다문화공원","g":[[129.31689,35.53359],[129.31746,35.53373],[129.31762,35.53334],[129.31705,35.5332],[129.31696,35.53339],[129.31689,35.53356],[129.31689,35.53359]]},{"hw":"residential","name":"중앙로120번길","g":[[129.31536,35.53188],[129.31657,35.53205],[129.31713,35.53214],[129.31755,35.53205],[129.31788,35.53198],[129.31789,35.53193],[129.3179,35.53163],[129.3179,35.5315],[129.31791,35.53134],[129.31792,35.53111],[129.31793,35.53074]]},{"hw":"residential","name":"수암로116번길","g":[[129.32002,35.52835],[129.31998,35.52828],[129.31993,35.52822],[129.31958,35.5277],[129.31942,35.52748],[129.31938,35.52742],[129.31906,35.52696]]},{"hw":"residential","name":"수암로116번길","g":[[129.31906,35.52696],[129.3191,35.5264],[129.31913,35.52627],[129.31914,35.52625],[129.31922,35.52615],[129.3195,35.52578],[129.31966,35.52557],[129.31968,35.52542],[129.31972,35.5251],[129.31977,35.5247],[129.31982,35.52461]]},{"hw":"residential","name":"중앙로63번길","g":[[129.31379,35.52636],[129.31405,35.52642],[129.31475,35.52657],[129.31533,35.52668],[129.31539,35.52669],[129.31695,35.52705],[129.31701,35.52705],[129.31722,35.52705]]},{"hw":"residential","name":"두왕로260번길","g":[[129.31092,35.52576],[129.31124,35.52582],[129.31161,35.5259],[129.31201,35.52598],[129.31206,35.52599],[129.31235,35.52605],[129.31257,35.52609],[129.31311,35.5262],[129.31346,35.52628],[129.31379,35.52636]]},{"hw":"residential","name":"중앙로47번길","g":[[129.31508,35.5244],[129.31565,35.52444],[129.31574,35.52446],[129.31582,35.52452],[129.31599,35.52474],[129.3161,35.52489],[129.31619,35.52495],[129.31626,35.52499],[129.31639,35.52507],[129.31645,35.5251],[129.31664,35.52521],[129.31699,35.52534],[129.31768,35.52571]]},{"hw":"residential","name":"중앙로128번길","g":[[129.31843,35.53354],[129.31988,35.53391],[129.32127,35.53427],[129.32239,35.53457]]},{"hw":"residential","name":"신정로20번길","g":[[129.32414,35.53411],[129.32418,35.53412],[129.32435,35.53416],[129.32482,35.53427],[129.32525,35.53437]]},{"hw":"residential","name":"삼산로46번길","g":[[129.31424,35.5328],[129.31314,35.53251]]},{"hw":"residential","g":[[129.3133,35.53212],[129.31344,35.53182]]},{"hw":"tertiary","name":"두왕로322번길","g":[[129.30825,35.53085],[129.30893,35.53104],[129.30917,35.53111],[129.30927,35.53113],[129.30962,35.53119],[129.30964,35.53119],[129.30981,35.53122],[129.30999,35.53121],[129.31028,35.5311],[129.31047,35.53086]]},{"hw":"tertiary","name":"수암로42번길","g":[[129.31047,35.53086],[129.31063,35.53072],[129.31083,35.53055],[129.31104,35.53044],[129.31122,35.53041],[129.31145,35.5304],[129.31169,35.53042],[129.31192,35.53048],[129.31199,35.53052],[129.31232,35.53088],[129.3125,35.53108],[129.31268,35.53129]]},{"hw":"tertiary","name":"두왕로324번길","g":[[129.31053,35.53114],[129.31041,35.53126],[129.31024,35.53134],[129.3101,35.53138],[129.30998,35.5314],[129.30985,35.53142],[129.3097,35.5314],[129.30955,35.53139],[129.30929,35.53135],[129.30902,35.53129],[129.30895,35.53123]]},{"hw":"tertiary","name":"두왕로324번길","g":[[129.30902,35.53129],[129.3088,35.53125],[129.30856,35.5312],[129.30812,35.53109]]},{"hw":"residential","g":[[129.31525,35.53216],[129.31506,35.53209],[129.31482,35.53203]]},{"hw":"residential","name":"신남로95번길","g":[[129.31125,35.52988],[129.31031,35.52974],[129.31028,35.52974],[129.31026,35.52974],[129.31023,35.52976]]},{"hw":"residential","name":"두왕로272번길","g":[[129.31223,35.52719],[129.31193,35.52811],[129.31189,35.5282],[129.31175,35.52838],[129.31164,35.52856],[129.31134,35.52957],[129.31125,35.52988]]},{"hw":"residential","name":"중앙로63번길","g":[[129.31533,35.52668],[129.31528,35.52682],[129.31517,35.52706],[129.31493,35.52777]]},{"hw":"residential","g":[[129.32338,35.53069],[129.32361,35.53098],[129.32367,35.53105]]},{"hw":"residential","name":"야음로27번길","g":[[129.32028,35.52567],[129.32038,35.52564],[129.32082,35.52551],[129.32136,35.52535],[129.32196,35.52518],[129.32263,35.52499],[129.32322,35.52481],[129.32366,35.52469]]},{"hw":"residential","name":"수암로106번길","g":[[129.31863,35.52814],[129.31906,35.52879]]},{"hw":"living_street","name":"신정로20번길","g":[[129.32308,35.53385],[129.32265,35.53374]]},{"hw":"residential","name":"신정로20번길","g":[[129.32308,35.53385],[129.32361,35.53399],[129.32397,35.53407],[129.32414,35.53411]]},{"hw":"residential","name":"삼산로144번길","g":[[129.32397,35.53407],[129.32365,35.5349],[129.32353,35.53522],[129.32339,35.53558],[129.32327,35.53589]]},{"hw":"residential","name":"수암로87번길","g":[[129.31737,35.52966],[129.31772,35.53004],[129.31795,35.53028],[129.31803,35.53037]]},{"hw":"residential","g":[[129.31616,35.53298],[129.31639,35.53239]]},{"hw":"residential","name":"수암로155번길","g":[[129.32337,35.52878],[129.32318,35.52867],[129.32289,35.5285]]},{"hw":"residential","name":"수암로149번길","g":[[129.32289,35.5285],[129.32227,35.5281]]},{"hw":"residential","name":"수암로163번길","g":[[129.32318,35.52867],[129.32432,35.52744],[129.32472,35.52701],[129.32476,35.52696],[129.32478,35.52692],[129.32478,35.52687]]},{"hw":"residential","name":"수암로155번길","g":[[129.32432,35.52744],[129.32402,35.52725]]},{"hw":"residential","g":[[129.32015,35.53038],[129.32029,35.53059],[129.32026,35.53065]]},{"hw":"residential","g":[[129.31902,35.52992],[129.31928,35.53003],[129.31977,35.53043],[129.31987,35.53056]]},{"hw":"residential","name":"야음로37번길","g":[[129.32073,35.52667],[129.32078,35.52664],[129.32121,35.52645],[129.32146,35.52633],[129.3215,35.52631],[129.32177,35.5262],[129.32179,35.5262],[129.32187,35.52616],[129.3221,35.52607],[129.32286,35.52583],[129.32346,35.52573],[129.32378,35.5257],[129.32384,35.52571]]},{"hw":"residential","name":"야음로37번길","g":[[129.32073,35.52667],[129.32002,35.52701],[129.31949,35.52726]]},{"hw":"unclassified","g":[[129.32002,35.52701],[129.31994,35.52689],[129.31969,35.52701],[129.31964,35.52699],[129.31958,35.52689],[129.31987,35.52676],[129.31991,35.52682],[129.31994,35.52689]]},{"hw":"residential","g":[[129.31899,35.52415],[129.31898,35.52417],[129.31878,35.52465],[129.31872,35.52476],[129.31846,35.52547],[129.31817,35.52626],[129.31814,35.52634],[129.31796,35.52681],[129.31787,35.52705]]},{"hw":"residential","g":[[129.31817,35.52626],[129.31831,35.52636],[129.31857,35.52653],[129.31871,35.52664],[129.31896,35.52683],[129.31906,35.52696]]},{"hw":"tertiary","name":"야음로","g":[[129.3237,35.52683],[129.32368,35.52675],[129.32368,35.52667],[129.32367,35.52665],[129.32369,35.52648],[129.32369,35.52631],[129.32371,35.5262],[129.32373,35.52613],[129.32375,35.52602],[129.32377,35.52589],[129.32378,35.5257],[129.32378,35.52561],[129.32379,35.52538],[129.3238,35.52518],[129.32383,35.52489],[129.32384,35.52481]]},{"hw":null,"park":true,"name":"동부원쉼터","g":[[129.32143,35.52502],[129.32129,35.52506],[129.32133,35.52516],[129.32146,35.52513],[129.32143,35.52502]]},{"hw":"tertiary","name":"야음로","g":[[129.32393,35.52461],[129.32393,35.52463],[129.32392,35.52471],[129.32391,35.52488],[129.3239,35.52492],[129.32388,35.52522],[129.32387,35.5253],[129.32387,35.52533],[129.32385,35.52566],[129.32384,35.52571],[129.32383,35.52591],[129.32381,35.52628],[129.32379,35.52665],[129.3238,35.52666],[129.3238,35.52674],[129.32381,35.52681]]},{"hw":"residential","g":[[129.32178,35.52662],[129.32183,35.52659]]},{"hw":"residential","g":[[129.31792,35.5251],[129.31756,35.52503],[129.31741,35.52498],[129.31731,35.52495],[129.31727,35.52493],[129.31709,35.5248],[129.3169,35.5246],[129.31682,35.52452],[129.31674,35.52444]]},{"hw":"residential","g":[[129.31937,35.52425],[129.31932,35.52441],[129.31932,35.52465],[129.31938,35.5249],[129.31946,35.52502]]},{"hw":"residential","g":[[129.32195,35.52634],[129.3219,35.52636],[129.32188,35.52637],[129.32187,35.52638],[129.32188,35.52642],[129.32227,35.52707],[129.3223,35.5271],[129.32233,35.52712],[129.32237,35.52714],[129.32238,35.52714],[129.32242,35.52715],[129.32247,35.52716],[129.32253,35.52716],[129.32261,35.52714],[129.32268,35.52713],[129.32277,35.5271]]},{"hw":"residential","g":[[129.3219,35.52636],[129.32187,35.52636]]},{"hw":"residential","g":[[129.32187,35.52636],[129.32186,35.52636],[129.32184,35.52635],[129.32182,35.52634],[129.32182,35.52632],[129.3218,35.5263],[129.3218,35.52628],[129.32179,35.52626],[129.32177,35.5262]]},{"hw":"residential","g":[[129.30941,35.52867],[129.30931,35.52853],[129.30927,35.52844],[129.30911,35.5281],[129.30888,35.52767],[129.30896,35.52764],[129.30926,35.52752],[129.30934,35.5275],[129.30968,35.52758],[129.30927,35.52844]]},{"hw":"residential","g":[[129.30888,35.52767],[129.30844,35.5279],[129.30835,35.52793]]},{"hw":"residential","g":[[129.30926,35.52752],[129.30931,35.52739]]},{"hw":"residential","name":"수암로22번길","g":[[129.31053,35.53114],[129.31056,35.53121],[129.31067,35.53166],[129.31069,35.53175]]},{"hw":"residential","g":[[129.31791,35.53134],[129.31757,35.53128],[129.31725,35.53129],[129.31724,35.5313],[129.31697,35.5314],[129.31687,35.53149],[129.31674,35.5316],[129.31673,35.53163],[129.3167,35.53173],[129.31668,35.53178]]},{"hw":"primary","g":[[129.30793,35.53117],[129.30812,35.53079],[129.30848,35.53013],[129.30861,35.52989],[129.30919,35.5288],[129.30931,35.52853],[129.30989,35.52743],[129.31025,35.52676],[129.31086,35.52567],[129.3111,35.52524],[129.31155,35.52442],[129.31171,35.52414],[129.31207,35.52345],[129.31217,35.52325],[129.3123,35.523],[129.31245,35.5226],[129.31249,35.52244]]},{"hw":"residential","g":[[129.31283,35.53136],[129.31287,35.53142],[129.3129,35.53146],[129.31302,35.53151],[129.31339,35.53158],[129.31431,35.53172]]},{"hw":"secondary","g":[[129.3239,35.53145],[129.32387,35.53144],[129.32383,35.53142],[129.32381,35.53138],[129.3238,35.53134],[129.32382,35.53129],[129.32385,35.53126]]},{"hw":"secondary","g":[[129.32399,35.53144],[129.32395,35.53145],[129.3239,35.53145]]},{"hw":"secondary","name":"도산로","g":[[129.3239,35.53145],[129.32381,35.53158],[129.32375,35.53164],[129.32366,35.53172],[129.32346,35.53189]]},{"hw":"residential","name":"도산로77번길","g":[[129.32487,35.53225],[129.32346,35.53189]]},{"hw":"tertiary","name":"대암로","g":[[129.32541,35.5297],[129.32535,35.52973],[129.32529,35.52975],[129.32526,35.52976],[129.32522,35.52978],[129.32509,35.52985],[129.32504,35.52987],[129.32496,35.52991],[129.32443,35.53017],[129.32401,35.53038],[129.32338,35.53069]]},{"hw":"residential","name":"삼산로3번길","g":[[129.3084,35.5326],[129.30803,35.53349]]},{"hw":"secondary","name":"신정로","g":[[129.32274,35.53349],[129.32275,35.5334],[129.32301,35.53266],[129.32319,35.53223],[129.32315,35.53216],[129.32313,35.53215],[129.32306,35.53213]]},{"hw":"secondary","g":[[129.32319,35.53223],[129.32321,35.53218],[129.32323,35.53211],[129.32324,35.53202]]},{"hw":"secondary","name":"신정로","g":[[129.32346,35.53189],[129.32332,35.5321],[129.32323,35.53237],[129.32313,35.53267],[129.32306,35.53281],[129.3228,35.53341],[129.32274,35.53349]]},{"hw":"secondary","name":"신정로","g":[[129.32274,35.53349],[129.32265,35.53374],[129.32239,35.53457],[129.32207,35.53545]]},{"hw":"secondary","name":"중앙로","g":[[129.31932,35.52164],[129.3193,35.52171],[129.3189,35.52264],[129.3189,35.52264],[129.31881,35.52286],[129.31868,35.52317],[129.31836,35.52398],[129.31833,35.52405],[129.31823,35.52432],[129.31808,35.52468],[129.31792,35.5251],[129.31784,35.52531],[129.3177,35.52567],[129.31768,35.52571],[129.31764,35.52582],[129.31752,35.52618],[129.31734,35.52667],[129.31722,35.52705],[129.31702,35.52748],[129.31673,35.52815]]},{"hw":"secondary","name":"중앙로","g":[[129.3145,35.53397],[129.31445,35.53411],[129.31408,35.53505]]},{"hw":"secondary","name":"중앙로","g":[[129.31525,35.53216],[129.31507,35.53258]]},{"hw":"secondary","name":"삼산로","g":[[129.32184,35.53605],[129.3217,35.53601],[129.32121,35.53588],[129.32098,35.53582],[129.32011,35.53559],[129.3199,35.53553],[129.31932,35.53538],[129.31868,35.53521],[129.31791,35.53501],[129.31773,35.53496],[129.31681,35.53472],[129.31621,35.53456],[129.31507,35.53427],[129.31464,35.53416],[129.31445,35.53411]]},{"hw":"secondary","name":"삼산로","g":[[129.3145,35.53397],[129.31469,35.53402],[129.31498,35.5341],[129.31653,35.5345],[129.31778,35.53483],[129.31791,35.53486],[129.31936,35.53524],[129.32016,35.53545],[129.32078,35.53562],[129.32175,35.53587],[129.3219,35.53591]]},{"hw":"residential","name":"수암로22번길","g":[[129.31047,35.53086],[129.31053,35.53114]]},{"hw":"primary","name":"두왕로","g":[[129.30812,35.53109],[129.30806,35.53122]]},{"hw":"secondary","name":"중앙로","g":[[129.31592,35.53032],[129.31578,35.53072],[129.31569,35.531],[129.31536,35.53188]]},{"hw":"secondary","name":"중앙로","g":[[129.31536,35.53188],[129.31525,35.53216]]},{"hw":"residential","g":[[129.31154,35.53321],[129.31157,35.53323],[129.3116,35.53324],[129.31161,35.53327],[129.31163,35.53329],[129.31164,35.53332],[129.31164,35.53334],[129.31162,35.53338]]},{"hw":"primary","name":"두왕로","g":[[129.30806,35.53122],[129.30794,35.53145],[129.30784,35.53164],[129.30783,35.53167],[129.30783,35.53171],[129.30784,35.53175],[129.30786,35.53181],[129.30791,35.53187],[129.30796,35.53194]]},{"hw":"secondary","name":"삼산로","g":[[129.31445,35.53411],[129.3138,35.53394],[129.3127,35.53366],[129.31181,35.53343],[129.31162,35.53338],[129.31109,35.53324],[129.31054,35.53309],[129.31002,35.53295],[129.30923,35.53274]]},{"hw":"secondary","name":"삼산로","g":[[129.30927,35.53261],[129.30954,35.53269],[129.31007,35.53282],[129.31113,35.5331],[129.31154,35.53321],[129.31186,35.53329],[129.31275,35.53352],[129.31385,35.53381]]},{"hw":"secondary","name":"삼산로","g":[[129.30923,35.53274],[129.30898,35.53268],[129.3086,35.53258],[129.30852,35.53256],[129.30845,35.53255],[129.30838,35.53254],[129.30827,35.53255],[129.30817,35.53256],[129.30806,35.53257],[129.30797,35.53258],[129.30783,35.53259]]},{"hw":"secondary","name":"수암로","g":[[129.32647,35.52687],[129.32632,35.52687],[129.3251,35.52687],[129.32489,35.52687],[129.32478,35.52687],[129.32457,35.52687],[129.32424,35.52688],[129.32402,35.5269],[129.32391,35.52691],[129.32383,35.52692]]},{"hw":"secondary","name":"수암로","g":[[129.32127,35.52779],[129.32138,35.52774],[129.32203,35.52745],[129.32258,35.52719],[129.32277,35.5271],[129.32292,35.52703],[129.32307,35.52698],[129.32333,35.52691],[129.32359,35.52685],[129.3237,35.52683]]},{"hw":"secondary","name":"수암로","g":[[129.30856,35.53209],[129.3085,35.53211],[129.30842,35.53213],[129.30832,35.53218],[129.30826,35.53222],[129.30821,35.53225]]},{"hw":"secondary","name":"삼산로","g":[[129.30859,35.53244],[129.30862,35.53245],[129.30927,35.53261]]},{"hw":"primary","name":"공업탑로터리","g":[[129.30806,35.53208],[129.30809,35.53214],[129.30811,35.5322],[129.30811,35.53227],[129.3081,35.53235]]},{"hw":"primary","name":"공업탑로터리","g":[[129.30783,35.53189],[129.3079,35.53193],[129.30796,35.53197],[129.30801,35.53202],[129.30806,35.53208]]},{"hw":"tertiary","name":"수암로40번길","g":[[129.31225,35.53112],[129.31244,35.53134]]},{"hw":"tertiary","name":"신남로","g":[[129.31327,35.53092],[129.31335,35.5311]]},{"hw":"residential","name":"수암로54번길","g":[[129.31396,35.5309],[129.31392,35.53072]]},{"hw":"secondary","name":"중앙로","g":[[129.31673,35.52815],[129.31653,35.52869],[129.31619,35.52957],[129.31609,35.52982],[129.31598,35.53018]]},{"hw":"residential","g":[[129.31431,35.53172],[129.31483,35.53182],[129.31504,35.53186],[129.31536,35.53188]]},{"hw":"secondary","name":"도산로","g":[[129.32585,35.53118],[129.32569,35.53123],[129.32547,35.53126],[129.3251,35.53124],[129.32486,35.53125],[129.32459,35.53125],[129.32441,35.53126],[129.32424,35.53128],[129.32404,35.5313]]},{"hw":"secondary","name":"수암로","g":[[129.31069,35.53175],[129.31047,35.53178],[129.30985,35.53188],[129.30896,35.53202]]},{"hw":"secondary","name":"수암로","g":[[129.30894,35.53194],[129.31067,35.53166]]},{"hw":"secondary","name":"수암로","g":[[129.31398,35.53102],[129.31346,35.53119],[129.31315,35.53128],[129.31283,35.53136],[129.31256,35.53143],[129.31229,35.53149],[129.31204,35.53153]]},{"hw":"secondary","name":"수암로","g":[[129.31067,35.53166],[129.31082,35.53164],[129.31134,35.53155],[129.31167,35.53149],[129.31194,35.53144],[129.31225,35.53138],[129.31244,35.53134],[129.31268,35.53129],[129.31287,35.53124],[129.3131,35.53117],[129.31335,35.5311],[129.31341,35.53108],[129.31396,35.5309]]},{"hw":"secondary","name":"수암로","g":[[129.31592,35.53032],[129.31567,35.53043],[129.31554,35.53049],[129.31547,35.53052],[129.31527,35.5306],[129.31497,35.5307],[129.31465,35.5308],[129.31398,35.53102]]},{"hw":"secondary","name":"중앙로","g":[[129.31598,35.53018],[129.31592,35.53032]]},{"hw":"secondary","name":"수암로","g":[[129.31396,35.5309],[129.31459,35.5307],[129.31491,35.5306],[129.315,35.53057],[129.3152,35.5305],[129.3154,35.53043],[129.31561,35.53034]]},{"hw":"secondary","name":"수암로","g":[[129.31598,35.53018],[129.31623,35.53006],[129.31656,35.52991],[129.31674,35.52982],[129.31693,35.52974],[129.31713,35.52966],[129.31733,35.52957],[129.31762,35.52944],[129.31811,35.52922],[129.31843,35.52907],[129.31906,35.52879],[129.3199,35.52841],[129.32002,35.52835],[129.32083,35.52799],[129.32099,35.52792],[129.32127,35.52779]]},{"hw":"secondary","name":"수암로","g":[[129.32133,35.52788],[129.32086,35.52809],[129.3201,35.52843],[129.31995,35.5285],[129.31942,35.52874],[129.31912,35.52887],[129.31883,35.529],[129.31767,35.52952],[129.31737,35.52966],[129.31691,35.52987],[129.31662,35.53001],[129.31629,35.53016],[129.31592,35.53032]]},{"hw":"tertiary","name":"야음로","g":[[129.32381,35.52681],[129.32383,35.52692]]},{"hw":"secondary","name":"수암로","g":[[129.32381,35.52681],[129.32389,35.5268],[129.32422,35.52677],[129.32455,35.52676],[129.32488,35.52675],[129.32577,35.52676],[129.32632,35.52676],[129.32649,35.52676]]},{"hw":"secondary","name":"수암로","g":[[129.32373,35.52694],[129.32363,35.52697],[129.32338,35.52703],[129.32317,35.52709],[129.32298,35.52715],[129.32277,35.52723],[129.32257,35.52732],[129.32209,35.52754],[129.32144,35.52784],[129.32133,35.52788]]},{"hw":"secondary","name":"수암로","g":[[129.32383,35.52692],[129.32373,35.52694]]},{"hw":"tertiary","name":"야음로","g":[[129.32373,35.52694],[129.3237,35.52683]]},{"hw":"secondary","name":"수암로","g":[[129.3237,35.52683],[129.32381,35.52681]]},{"hw":"living_street","g":[[129.31998,35.52828],[129.32011,35.52818],[129.31997,35.52798],[129.31993,35.52792],[129.31988,35.52785],[129.3197,35.52765]]},{"hw":null,"park":true,"g":[[129.31951,35.52587],[129.31948,35.52587],[129.31949,35.52583],[129.31965,35.52565],[129.31969,35.5256],[129.31977,35.52559],[129.32004,35.52562],[129.32009,35.52565],[129.32017,35.52571],[129.32021,35.5258],[129.32016,35.52581],[129.32011,35.52574],[129.32008,35.52568],[129.31951,35.52587]]},{"hw":null,"park":true,"g":[[129.32061,35.52622],[129.32049,35.52589],[129.32089,35.52579],[129.32089,35.52579],[129.32101,35.52612],[129.32061,35.52622]]},{"hw":null,"park":true,"name":"여천천 공원","g":[[129.33011,35.53172],[129.33023,35.53136],[129.32966,35.53103],[129.32926,35.53079],[129.32874,35.53049],[129.32846,35.53039],[129.328,35.53023],[129.32771,35.53016],[129.32734,35.53013],[129.32699,35.53029],[129.32618,35.53071],[129.32581,35.5308],[129.32554,35.53084],[129.32519,35.53083],[129.32494,35.5308],[129.32465,35.53082],[129.32427,35.53089],[129.32385,35.53108],[129.32401,35.53121],[129.32421,35.53124],[129.32448,35.53118],[129.32528,35.53122],[129.32568,35.5312],[129.32601,35.53108],[129.32684,35.53071],[129.32738,35.53049],[129.32762,35.53047],[129.32779,35.5305],[129.32794,35.53056],[129.32854,35.53088],[129.32944,35.53137],[129.32966,35.53148],[129.33011,35.53172]]},{"hw":null,"park":true,"name":"여천천 공원","g":[[129.32361,35.53118],[129.32374,35.53142],[129.32373,35.53151],[129.32364,35.53163],[129.32323,35.53196],[129.32282,35.53224],[129.32249,35.53236],[129.32214,35.5324],[129.32193,35.53239],[129.32159,35.53237],[129.32131,35.53232],[129.32078,35.5322],[129.32037,35.53211],[129.32012,35.53209],[129.31978,35.5321],[129.3188,35.53222],[129.31772,35.53239],[129.31758,35.53241],[129.31755,35.53234],[129.31768,35.53206],[129.31801,35.53199],[129.31842,35.53196],[129.31996,35.53173],[129.3208,35.53188],[129.32176,35.532],[129.32213,35.532],[129.32248,35.53187],[129.32353,35.53126],[129.32361,35.53118]]},{"hw":null,"park":true,"name":"여천천 공원","g":[[129.31727,35.53239],[129.31733,35.53236],[129.31739,35.5322],[129.31733,35.53215],[129.3171,35.53218],[129.31668,35.53212],[129.31555,35.53196],[129.31545,35.53217],[129.31555,35.53223],[129.3165,35.53235],[129.31681,35.53238],[129.31727,35.53239]]},{"hw":"unclassified","g":[[129.31991,35.52682],[129.32026,35.52665],[129.32033,35.52661],[129.32038,35.52667],[129.32067,35.52655]]},{"hw":"residential","name":"두왕로272번길","g":[[129.31157,35.52702],[129.31134,35.52698],[129.31114,35.52694],[129.31088,35.52687],[129.31039,35.52676]]},{"hw":"secondary","name":"수암로","g":[[129.30896,35.53202],[129.30863,35.53208],[129.30856,35.53209]]},{"hw":"secondary","name":"삼산로","g":[[129.30806,35.53208],[129.3081,35.53213],[129.30815,35.53219],[129.30818,35.53223],[129.30821,35.53225]]},{"hw":null,"park":true,"g":[[129.32178,35.52563],[129.32185,35.52576],[129.32193,35.52574],[129.3219,35.52569],[129.32192,35.52567],[129.32191,35.52564],[129.32193,35.52563],[129.32198,35.52561],[129.322,35.52565],[129.32209,35.52557],[129.32207,35.52553],[129.32192,35.52559],[129.32189,35.5256],[129.32187,35.52558],[129.32178,35.52563]]},{"hw":null,"park":true,"g":[[129.31039,35.52676],[129.31066,35.52625],[129.31114,35.52643],[129.31134,35.52698],[129.31039,35.52676]]},{"hw":"tertiary","name":"신남로","g":[[129.31418,35.52527],[129.31403,35.52568],[129.31379,35.52636],[129.31339,35.52747]]},{"hw":"residential","name":"두왕로244번길","g":[[129.31418,35.52527],[129.31509,35.52543]]},{"hw":"residential","g":[[129.32426,35.53381],[129.32321,35.53352],[129.3228,35.53341],[129.32275,35.5334]]},{"hw":"residential","g":[[129.32308,35.53385],[129.32321,35.53352],[129.32336,35.53318],[129.32439,35.53347]]},{"hw":"residential","g":[[129.32336,35.53318],[129.3233,35.53313],[129.32312,35.53308]]},{"hw":"residential","g":[[129.31014,35.53404],[129.31054,35.53309]]},{"hw":"tertiary","g":[[129.30726,35.53056],[129.30733,35.53056],[129.30795,35.53082],[129.30799,35.53082],[129.30803,35.53081],[129.30808,35.53081],[129.30812,35.53079]]},{"hw":"tertiary","name":"대공원로","g":[[129.30837,35.53097],[129.30889,35.5311],[129.30913,35.53116],[129.30927,35.53113]]},{"hw":"tertiary","name":"여천천지하차도","g":[[129.3079,35.53083],[129.30837,35.53097]]},{"hw":"tertiary","name":"여천천지하차도","g":[[129.30832,35.53107],[129.30786,35.53091]]},{"hw":"secondary","name":"수암로","g":[[129.31561,35.53034],[129.31598,35.53018]]},{"hw":"primary","name":"두왕로","g":[[129.30796,35.53194],[129.30802,35.53202],[129.30806,35.53208]]},{"hw":"secondary","name":"수암로","g":[[129.30796,35.53194],[129.30803,35.53196],[129.30812,35.53198],[129.30821,35.532],[129.30829,35.53201],[129.30837,35.53202],[129.30846,35.53201],[129.30854,35.53201],[129.30863,35.53199],[129.30894,35.53194]]},{"hw":"secondary","name":"삼산로","g":[[129.30821,35.53225],[129.30825,35.53229],[129.30831,35.53233],[129.30838,35.53236],[129.30844,35.53239],[129.30851,35.53241],[129.30859,35.53244]]},{"hw":"secondary","name":"수암로","g":[[129.30821,35.53225],[129.30817,35.53229],[129.30813,35.53232],[129.3081,35.53235]]},{"hw":"primary","name":"공업탑로터리","g":[[129.3081,35.53235],[129.30807,35.5324],[129.30804,35.53245],[129.30797,35.53251]]},{"hw":"residential","g":[[129.31657,35.53205],[129.31668,35.53178]]},{"hw":"residential","g":[[129.31454,35.53197],[129.31344,35.53182],[129.3132,35.53174],[129.31298,35.53166],[129.31281,35.53157],[129.31264,35.53148],[129.31256,35.53143]]},{"hw":"residential","g":[[129.31482,35.53203],[129.31454,35.53197]]},{"hw":"secondary","name":"중앙로","g":[[129.31507,35.53258],[129.31503,35.53268]]},{"hw":"secondary","name":"중앙로","g":[[129.31503,35.53268],[129.31492,35.53296],[129.31465,35.53361],[129.3145,35.53397]]},{"hw":"secondary","name":"삼산로","g":[[129.31385,35.53381],[129.3145,35.53397]]},{"hw":"secondary","name":"수암로","g":[[129.31204,35.53153],[129.31173,35.53158]]},{"hw":"secondary","name":"수암로","g":[[129.31173,35.53158],[129.3114,35.53164],[129.31137,35.53164],[129.31084,35.53172],[129.31069,35.53175]]},{"hw":"residential","name":"봉월로8번길","g":[[129.30803,35.53349],[129.30858,35.53363]]},{"hw":"residential","name":"삼산로9번길","g":[[129.3084,35.53408],[129.30821,35.53457],[129.3079,35.53536],[129.30757,35.53619],[129.30736,35.53673]]},{"hw":"residential","name":"봉월로8번길","g":[[129.30858,35.53363],[129.30962,35.5339]]},{"hw":"residential","name":"삼산로9번길","g":[[129.3084,35.53408],[129.30858,35.53363]]},{"hw":"residential","name":"삼산로19번길","g":[[129.30962,35.5339],[129.30952,35.53415],[129.30944,35.53435]]},{"hw":"residential","name":"봉월로8번길","g":[[129.30962,35.5339],[129.31014,35.53404]]},{"hw":"residential","name":"삼산로35번길","g":[[129.31162,35.53338],[129.31144,35.53387],[129.31126,35.53434]]},{"hw":"residential","name":"삼산로9번길","g":[[129.30877,35.53317],[129.30898,35.53268]]},{"hw":"residential","name":"봉월로8번길","g":[[129.31014,35.53404],[129.3107,35.53419]]},{"hw":"residential","name":"삼산로55번길","g":[[129.3138,35.53394],[129.3136,35.53443],[129.31341,35.5349]]},{"hw":"residential","name":"삼산로45번길","g":[[129.31233,35.53462],[129.31251,35.53415]]},{"hw":"residential","name":"삼산로35번길","g":[[129.31126,35.53434],[129.31108,35.53478]]},{"hw":"residential","name":"봉월로8번길","g":[[129.31126,35.53434],[129.31233,35.53462]]},{"hw":"residential","name":"삼산로29번길","g":[[129.31109,35.53324],[129.3107,35.53419]]},{"hw":"residential","name":"봉월로8번길","g":[[129.3107,35.53419],[129.31126,35.53434]]},{"hw":"residential","name":"중앙로151번길","g":[[129.31251,35.53415],[129.31189,35.53399],[129.31144,35.53387]]},{"hw":"residential","name":"삼산로45번길","g":[[129.31251,35.53415],[129.3127,35.53366]]},{"hw":"residential","name":"수암로22번길","g":[[129.31044,35.53075],[129.31047,35.53086]]}];
@@ -445,6 +439,7 @@ for (const r of ROADS.filter((r) => r.hw).sort((a, b) => order.indexOf(a.hw) - o
   document.getElementById("g-case").append(el("path", { d, fill: "none", stroke: "var(--road-case)", style: `stroke-width:calc(var(--k, 1) * ${w + 4}px)`, "stroke-linecap": "round", "stroke-linejoin": "round" }));
   document.getElementById("g-road").append(el("path", { d, fill: "none", stroke: "var(--road)", style: `stroke-width:calc(var(--k, 1) * ${w}px)`, "stroke-linecap": "round", "stroke-linejoin": "round" }));
 }
+const fixedSize = []; // labels that keep their on-screen size when zooming in
 const LABELS = ["수암로", "중앙로", "대암로", "신정로", "삼산로", "두왕로", "신남로", "야음로", "수암로116번길", "수암로90번길", "수암로40번길"];
 for (const name of LABELS) {
   let best = null;
@@ -458,8 +453,10 @@ for (const name of LABELS) {
   if (!best || best.len < 40) continue;
   let ang = Math.atan2(best.y2 - best.y1, best.x2 - best.x1) * 180 / Math.PI;
   if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
-  const t = el("text", { class: "road-label", x: best.mx, y: best.my - 11, transform: `rotate(${ang.toFixed(1)} ${best.mx.toFixed(1)} ${best.my.toFixed(1)})`, "text-anchor": "middle" });
-  t.textContent = name; document.getElementById("g-label").append(t);
+  const g = el("g"); g.dataset.base = `translate(${best.mx.toFixed(1)} ${best.my.toFixed(1)}) rotate(${ang.toFixed(1)})`;
+  g.setAttribute("transform", g.dataset.base);
+  const t = el("text", { class: "road-label", x: 0, y: -11, "text-anchor": "middle" });
+  t.textContent = name; g.append(t); document.getElementById("g-label").append(g); fixedSize.push(g);
 }
 
 // pins
@@ -478,12 +475,17 @@ for (const s of [...mapped].sort((a, b) => (a.ten ? 1 : 0) - (b.ten ? 1 : 0))) {
   const g = el("g", { class: "pin" + (s.ten ? " ten" : "") + (OUTSIDE[s.no] ? "" : " core"), tabindex: "0", role: "button", "aria-label": `${s.name} (${s.type})${s.ten ? ", 10년 넘게 나눔" : ""}`, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` });
   const bob = el("g", { class: "bob" });
   const col = s.ten ? "var(--gold)" : `var(${catVar(s.cat)})`;
-  bob.append(el("circle", { class: "halo", cx: 0, cy: -26, r: 22 }));
-  bob.append(el("path", { class: "drop", d: DROP, fill: col }));
-  bob.append(el("circle", { class: "face", cx: 0, cy: -26, r: 12 }));
-  const t = el("text", { x: 0, y: -25 }); t.textContent = emo(s); bob.append(t);
-  if (s.ten) bob.append(el("path", { d: CROWN, transform: "translate(-11 -56) scale(.75)", fill: "var(--gold)", stroke: "var(--gold-deep)", "stroke-width": 2.4, "stroke-linejoin": "round" }));
+  bob.append(el("circle", { class: "halo", cx: 0, cy: -25, r: 21 }));
+  bob.append(el("path", { class: "tip", d: "M-6 -12 L0 0 L6 -12Z", fill: col }));
+  bob.append(el("circle", { class: "ring", cx: 0, cy: -25, r: 15, stroke: col, style: "filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))" }));
+  const t = el("text", { class: "e", x: 0, y: -24.5 }); t.textContent = emo(s); bob.append(t);
+  if (s.ten) bob.append(el("path", { d: CROWN, transform: "translate(3 -51) scale(.55)", fill: "var(--gold)", stroke: "var(--surface)", "stroke-width": 3, "stroke-linejoin": "round" }));
   g.append(bob);
+  const nmw = [...s.name].length * 12.5 + 16;
+  const lab = el("g", { class: "nm-label", transform: "translate(0 5)" });
+  lab.append(el("rect", { x: -nmw / 2, y: 0, width: nmw, height: 21, rx: 10.5 }));
+  const lt = el("text", { x: 0, y: 11 }); lt.textContent = s.name; lab.append(lt);
+  g.append(lab);
   g.addEventListener("click", () => { if (!moved) select(s.no, false); });
   g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(s.no, false); } });
   document.getElementById("g-pins").append(g); pinEls[s.no] = g;
@@ -500,28 +502,35 @@ const ICON = {
 };
 const LMCOL = { apt: "var(--lm-apt)", school: "var(--lm-school)", gov: "var(--lm-gov)", market: "var(--lm-market)", park: "var(--lm-park)", mark: "var(--lm-mark)" };
 const gLm = document.getElementById("g-lm");
-{
-  const boxes = mapped.map((s) => ({ x0: pos[s.no].x - 15, x1: pos[s.no].x + 15, y0: pos[s.no].y - 42, y1: pos[s.no].y + 2 }));
+// landmark icons + names; names are re-placed on every zoom so they never cover a shop pin
+const lmItems = [...LANDMARKS].sort((a, b) => (b.big || 0) - (a.big || 0)).map((l) => {
+  l.px = px(l.x); l.py = py(l.y);
+  const lg = el("g"); gLm.append(lg);
+  const g = el("g", { class: "lm", transform: l.big ? "scale(1.25)" : "" });
+  g.innerHTML = ICON[l.t](LMCOL[l.t]);
+  const tt = el("title"); tt.textContent = l.n; g.append(tt); lg.append(g);
+  const t = el("text", { class: "lm-label" + (l.big ? " big" : "") }); t.textContent = l.n; lg.append(t);
+  return { l, lg, t };
+});
+function placeLm(ps, ls) {
+  const boxes = mapped.map((s) => ({ x0: pos[s.no].x - 16 * ps, x1: pos[s.no].x + 16 * ps, y0: pos[s.no].y - 42 * ps, y1: pos[s.no].y + 2 * ps }));
   const hit = (b) => boxes.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
-  const ordered = [...LANDMARKS].sort((a, b) => (b.big || 0) - (a.big || 0));
-  for (const l of ordered) { l.px = px(l.x); l.py = py(l.y); boxes.push({ x0: l.px - 9, x1: l.px + 9, y0: l.py - 10, y1: l.py + 9 }); }
-  for (const l of ordered) {
-    const g = el("g", { class: "lm", transform: `translate(${l.px.toFixed(1)} ${l.py.toFixed(1)})${l.big ? " scale(1.25)" : ""}` });
-    g.innerHTML = ICON[l.t](LMCOL[l.t]);
-    const tt = el("title"); tt.textContent = l.n; g.append(tt);
-    gLm.append(g);
-    const fs = l.big ? 15 : 12.5, w = [...l.n].length * fs * .92 + 4, off = l.big ? 14 : 11;
+  for (const { l, lg } of lmItems) {
+    lg.setAttribute("transform", `translate(${l.px.toFixed(1)} ${l.py.toFixed(1)}) scale(${ls.toFixed(3)})`);
+    const r = (l.big ? 11 : 9) * ls; boxes.push({ x0: l.px - r, x1: l.px + r, y0: l.py - r, y1: l.py + r });
+  }
+  for (const { l, t } of lmItems) {
+    const fs = l.big ? 14 : 12, w = [...l.n].length * fs * .95 + 4, off = l.big ? 14 : 11;
     const cands = [
-      { x: l.px + off, y: l.py + fs * .36, a: "start", b: { x0: l.px + off, x1: l.px + off + w, y0: l.py - fs * .6, y1: l.py + fs * .55 } },
-      { x: l.px - off, y: l.py + fs * .36, a: "end", b: { x0: l.px - off - w, x1: l.px - off, y0: l.py - fs * .6, y1: l.py + fs * .55 } },
-      { x: l.px, y: l.py + off + fs * .9, a: "middle", b: { x0: l.px - w / 2, x1: l.px + w / 2, y0: l.py + off, y1: l.py + off + fs * 1.1 } },
-      { x: l.px, y: l.py - off - 3, a: "middle", b: { x0: l.px - w / 2, x1: l.px + w / 2, y0: l.py - off - fs * 1.1, y1: l.py - off } },
-    ];
-    const c = cands.find((c) => !hit(c.b)) || (l.big ? cands[2] : null);
-    if (!c) continue;
-    boxes.push(c.b);
-    const t = el("text", { class: "lm-label" + (l.big ? " big" : ""), x: c.x.toFixed(1), y: c.y.toFixed(1), "text-anchor": c.a });
-    t.textContent = l.n; gLm.append(t);
+      { x: off, y: fs * .36, a: "start", b: [off, off + w, -fs * .6, fs * .55] },
+      { x: -off, y: fs * .36, a: "end", b: [-off - w, -off, -fs * .6, fs * .55] },
+      { x: 0, y: off + fs * .9, a: "middle", b: [-w / 2, w / 2, off, off + fs * 1.1] },
+      { x: 0, y: -off - 3, a: "middle", b: [-w / 2, w / 2, -off - fs * 1.1, -off] },
+    ].map((c) => ({ ...c, w: { x0: l.px + c.b[0] * ls, x1: l.px + c.b[1] * ls, y0: l.py + c.b[2] * ls, y1: l.py + c.b[3] * ls } }));
+    const c = cands.find((c) => !hit(c.w)) || (l.big ? cands[2] : null);
+    if (!c) { t.style.display = "none"; continue; }
+    t.style.display = ""; boxes.push(c.w);
+    t.setAttribute("x", c.x.toFixed(1)); t.setAttribute("y", c.y.toFixed(1)); t.setAttribute("text-anchor", c.a);
   }
 }
 const lmBtn = document.getElementById("lmtoggle");
@@ -565,8 +574,8 @@ const core = mapped.filter((s) => !OUTSIDE[s.no]);
 const CL = { x: core.reduce((a, s) => a + pos[s.no].x, 0) / core.length, y: core.reduce((a, s) => a + pos[s.no].y, 0) / core.length };
 const cluster = el("g", { class: "cluster", role: "button", tabindex: "0", "aria-label": `신정4동 착한가게 ${core.length}곳 크게 보기` });
 {
-  const tag = `신정4동 착한가게 ${core.length}곳`, tw = [...tag].length * 14 + 18;
-  cluster.innerHTML = `<g transform="scale(1.35)"><path class="drop" d="${DROP}"/><circle class="face" cx="0" cy="-26" r="12"/><text x="0" y="-25" class="emo" style="font-size:15px;text-anchor:middle;dominant-baseline:central">💗</text></g><rect class="tag-bg" x="${-tw / 2}" y="6" width="${tw}" height="26" rx="13"/><text class="tag-t" x="0" y="19.5">${tag}</text>`;
+  const tag = "신정4동 착한가게", tw = [...tag].length * 13.5 + 20;
+  cluster.innerHTML = `<circle class="cnum" cx="0" cy="-24" r="22" style="filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))"/><text class="cnum-t" x="0" y="-23">${core.length}</text><rect class="tag-bg" x="${-tw / 2}" y="6" width="${tw}" height="26" rx="13"/><text class="tag-t" x="0" y="19.5">${tag}</text>`;
   cluster.addEventListener("click", () => { if (!moved) fitAll(); });
   cluster.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fitAll(); } });
   document.getElementById("g-pins").append(cluster);
@@ -585,22 +594,27 @@ function fitAll() {
 function apply() { svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
 // keep pins and names the same size on screen while the map zooms
 function relayout() {
-  const s = vb.w / BASEW, ps = Math.max(0.6, s);
+  // ps/ls: map units per screen pixel, so pins and names keep one size on screen
+  const s = vb.w / BASEW, upx = vb.w / (svg.clientWidth || 1000);
+  const ps = upx * (svg.clientWidth < 600 ? 0.8 : 0.95), ls = upx * (svg.clientWidth < 600 ? 0.92 : 1);
+  for (const g of fixedSize) g.setAttribute("transform", `${g.dataset.base} scale(${ls.toFixed(3)})`);
+  if (s < 1.7) placeLm(ps, ls);
   svg.style.setProperty("--k", Math.max(1, s * 0.3).toFixed(3));
   svg.classList.toggle("z-mid", s >= 1.7);
+  svg.classList.toggle("z-near", upx <= 0.75);
   const far = s >= 3.2; svg.classList.toggle("z-far", far);
   for (const no in pinEls) pinEls[no].setAttribute("transform", `translate(${pos[no].x.toFixed(1)} ${pos[no].y.toFixed(1)}) scale(${ps.toFixed(3)})`);
   cluster.setAttribute("transform", `translate(${CL.x.toFixed(1)} ${CL.y.toFixed(1)}) scale(${ps.toFixed(3)})`);
   if (s < 1.7) return;
   const boxes = [];
-  if (far) boxes.push({ x0: CL.x - 95 * s, x1: CL.x + 95 * s, y0: CL.y - 60 * s, y1: CL.y + 34 * s });
+  if (far) boxes.push({ x0: CL.x - 80 * ps, x1: CL.x + 80 * ps, y0: CL.y - 50 * ps, y1: CL.y + 34 * ps });
   for (const st of mapped) if (far ? OUTSIDE[st.no] : true) { const p = pos[st.no]; boxes.push({ x0: p.x - 16 * ps, x1: p.x + 16 * ps, y0: p.y - 44 * ps, y1: p.y }); }
   const hit = (b) => boxes.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
   for (const it of labelItems) {
-    const b = { x0: it.x + it.b.x0 * s, x1: it.x + it.b.x1 * s, y0: it.y + it.b.y0 * s, y1: it.y + it.b.y1 * s };
+    const b = { x0: it.x + it.b.x0 * ls, x1: it.x + it.b.x1 * ls, y0: it.y + it.b.y0 * ls, y1: it.y + it.b.y1 * ls };
     const show = !hit(b);
     it.g.style.display = show ? "" : "none";
-    if (show) { boxes.push(b); it.g.setAttribute("transform", `translate(${it.x.toFixed(1)} ${it.y.toFixed(1)}) scale(${s.toFixed(3)})`); }
+    if (show) { boxes.push(b); it.g.setAttribute("transform", `translate(${it.x.toFixed(1)} ${it.y.toFixed(1)}) scale(${ls.toFixed(3)})`); }
   }
 }
 function zoom(f, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2) { const nw = Math.min(BASEW * 22, Math.max(140, vb.w * f)); const k = nw / vb.w; vb = { x: cx - (cx - vb.x) * k, y: cy - (cy - vb.y) * k, w: nw, h: vb.h * k }; apply(); relayout(); }
@@ -632,7 +646,7 @@ document.getElementById("hall-n").textContent = `${tens.length}곳`;
 for (const s of tens) {
   const li = document.createElement("li"); const b = document.createElement("button");
   b.type = "button"; b.className = "hall-card";
-  b.innerHTML = `<span class="nm"></span><span class="yr"></span><span class="sm"></span>`;
+  b.innerHTML = `<span class="top-row"><span class="em emo" aria-hidden="true">${emo(s)}</span></span><span class="nm"></span><span class="yr"></span><span class="sm"></span>`;
   b.querySelector(".nm").textContent = s.name;
   b.querySelector(".yr").textContent = `${fmtLen(s.m)}째 나눔`;
   b.querySelector(".sm").textContent = `${fmtSince(s)}부터` + (s.addr ? "" : " · 위치 확인 중");
@@ -650,7 +664,8 @@ for (const s of located) {
   b.style.setProperty("--c", s.ten ? "var(--gold)" : `var(${catVar(s.cat)})`);
   b.innerHTML = `<span class="num emo" aria-hidden="true">${emo(s)}</span><span><span class="nm"></span><div class="sub"></div><div class="since"></div>${OUTSIDE[s.no] ? `<span class="out">신정4동 밖 · ${OUTSIDE[s.no]}</span>` : ""}</span>`;
   const nm = b.querySelector(".nm"); nm.textContent = s.name;
-  if (s.ten) { const c = el("svg", { width: 18, height: 15, viewBox: "0 0 30 24", "aria-hidden": "true" }); c.append(el("path", { d: CROWN, fill: "var(--gold)", stroke: "var(--gold-deep)", "stroke-width": 2, "stroke-linejoin": "round" })); nm.prepend(c); }
+  if (s.ten) { const t = document.createElement("span"); t.className = "ten-b"; t.textContent = "10년+"; nm.append(t); }
+  s.key = (s.name + s.type + (s.cat || "") + (s.nname || "") + (s.kname || "")).replace(/\s/g, "").toLowerCase();
   b.querySelector(".sub").textContent = `${s.type} · ${s.addr.replace(/^울산광역시\s|^울산\s/, "")}`;
   b.querySelector(".since").textContent = s.since ? `${fmtSince(s)}부터 · ${fmtLen(s.m)}째 나눔` : "";
   b.addEventListener("click", () => select(s.no, true));
@@ -680,14 +695,29 @@ function renderChips() {
     chip("10년 이상", "ten", "--gold", located.filter((s) => s.ten).length),
     ...CATS.map((c) => chip(c.key, c.key, c.var, located.filter((s) => s.cat === c.key).length)));
 }
+// words people may type → extra matches
+const ALIAS = { 닭: ["삼계탕", "치킨"], 병원: ["의원", "비뇨기과"], 고기: ["한우", "숯불", "갈비", "족발"], 식당: ["음식점"], 밥집: ["음식점"], 맛집: ["음식점"], 회: ["회마을", "장어"], 생선: ["회마을", "장어", "아구"], 약: ["약국"], 철물: ["철물"], 은행: ["금고"] };
+const qEl = document.getElementById("q");
 function applyFilter() {
   let n = 0;
+  const q = qEl.value.replace(/\s/g, "").toLowerCase();
+  const extra = Object.entries(ALIAS).filter(([k]) => q && q.includes(k)).flatMap(([, v]) => v);
   for (const s of located) {
-    const on = !filter || (filter === "ten" ? s.ten : s.cat === filter); if (on) n++;
+    const qOk = !q || s.key.includes(q) || extra.some((w) => s.key.includes(w));
+    const on = (!filter || (filter === "ten" ? s.ten : s.cat === filter)) && qOk; if (on) n++;
     itemEls[s.no].hidden = !on;
     if (pinEls[s.no]) pinEls[s.no].classList.toggle("dim", !on);
   }
   document.getElementById("count").textContent = `${n}곳`;
+  document.getElementById("empty").hidden = n > 0;
+}
+qEl.addEventListener("input", applyFilter);
+// header numbers
+{
+  const tenN = STORES.filter((s) => s.ten).length, tot = STORES.reduce((a, s) => a + (s.m || 0), 0);
+  document.getElementById("st-all").textContent = `${STORES.length}곳`;
+  document.getElementById("st-ten").textContent = `${tenN}곳`;
+  document.getElementById("st-yrs").textContent = `${Math.floor(tot / 12)}년`;
 }
 
 // card
@@ -710,9 +740,10 @@ function select(no, fromList) {
   if (names.length) notes.push(`지도 앱에는 ${names.join(", ")}(으)로 등록되어 있어요.`);
   if (s.approxNote) notes.push(s.approxNote);
   if (s.addrNote) notes.push(s.addrNote);
+  card.style.setProperty("--c", s.ten ? "var(--gold)" : `var(${catVar(s.cat)})`);
   card.innerHTML = `
-    <div class="badges"><span class="pill"><span class="emo">${emo(s)}</span>${s.cat}${OUTSIDE[s.no] ? " · " + OUTSIDE[s.no] : ""}</span>${s.ten ? '<span class="pill gold">10년 넘게 나눔 중</span>' : ""}</div>
-    <h2></h2>
+    <div class="head"><span class="av emo" aria-hidden="true">${emo(s)}</span><div><h2></h2>
+    <div class="badges"><span class="pill">${s.cat}${OUTSIDE[s.no] ? " · " + OUTSIDE[s.no] : ""}</span>${s.ten ? '<span class="pill gold">10년 넘게 나눔 중</span>' : ""}</div></div></div>
     <dl class="info">
       <dt>업종</dt><dd class="v-type"></dd>
       <dt>주소</dt><dd class="v-addr"></dd>
@@ -722,9 +753,9 @@ function select(no, fromList) {
     </dl>
     <div class="notes"></div>
     <div class="gos">
-      <a class="go naver" target="_blank" rel="noopener"><i>N</i>네이버 지도</a>
+      <a class="go naver" target="_blank" rel="noopener"><i>N</i>네이버</a>
       <a class="go kakao" target="_blank" rel="noopener"><i>K</i>카카오맵</a>
-      <a class="go google" target="_blank" rel="noopener"><i>G</i>구글 지도</a>
+      <a class="go google" target="_blank" rel="noopener"><i>G</i>구글</a>
     </div>`;
   card.querySelector("h2").textContent = s.name;
   card.querySelector(".v-type").textContent = s.type;
@@ -744,7 +775,7 @@ function select(no, fromList) {
   card.hidden = false;
   const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   if (fromList && pinEls[no]) {
-    const p = pos[no]; const w = Math.min(vb.w, OUTSIDE[no] ? BASEW * 2 : 420), h = vb.h * (w / vb.w);
+    const p = pos[no]; const w = Math.min(vb.w, OUTSIDE[no] ? BASEW * 2 : svg.clientWidth * 0.7), h = vb.h * (w / vb.w);
     vb = { x: p.x - w / 2, y: p.y - 26 - h / 2, w, h }; apply(); relayout();
     document.querySelector(".mapbox").scrollIntoView({ behavior: smooth, block: "start" });
   } else card.scrollIntoView({ block: "nearest", behavior: smooth });
@@ -752,7 +783,7 @@ function select(no, fromList) {
 
 // share
 document.getElementById("url").textContent = SITE;
-try { new QRCode(document.getElementById("qr"), { text: SITE, width: 248, height: 248, colorDark: "#2c3a37", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M }); }
+try { new QRCode(document.getElementById("qr"), { text: SITE, width: 248, height: 248, colorDark: "#191f28", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M }); }
 catch (e) { document.getElementById("qr").textContent = "QR 코드를 불러오지 못했어요"; }
 document.getElementById("copy").addEventListener("click", (e) => {
   const btn = e.currentTarget;
