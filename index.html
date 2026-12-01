@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <style>
-/* Layout: compact header with stats → 10-year hall (horizontal cards) → explorer (list panel + map, side by side on desktop) → store card → QR share */
+/* Layout: one screen — slim title bar, list panel on the left (bottom sheet on phones), the map fills the rest; store card floats over the map; QR opens in a small window */
 :root {
   --bg: #fff9f5; --surface: #ffffff; --ink: #2b2420; --ink2: #463c36; --muted: #7a6d66; --faint: #a0938b;
   --line: #f1e4dc; --line2: #fdf1ea;
@@ -59,57 +59,35 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-.wrap {
-  max-width: 1200px; margin: 0 auto; display: grid; gap: 28px;
-  padding-block: 28px 48px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow: hidden; }
 .emo { font-family: var(--emoji); font-style: normal; line-height: 1; }
 h1, h2, h3 { margin: 0; }
+[hidden] { display: none !important; }
 
-/* header: soft sunny gradient band with little shop pictures */
-.top { display: grid; gap: 12px; position: relative; overflow: hidden; border-radius: 28px; padding: 26px 22px 22px; background: linear-gradient(135deg, var(--hero1) 0%, var(--hero2) 55%, var(--hero3) 100%); }
-.top .deco { position: absolute; right: 14px; top: 14px; display: flex; gap: 6px; font-size: 26px; opacity: .95; pointer-events: none; }
-.top .deco span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 16px; background: rgba(255, 255, 255, .7); box-shadow: var(--sh1); }
-.top .deco span:nth-child(2n) { transform: translateY(10px) rotate(6deg); }
-.top .deco span:nth-child(2n+1) { transform: rotate(-5deg); }
-@media (max-width: 700px) { .top .deco { position: static; order: -1; } .top .deco span { width: 38px; height: 38px; font-size: 21px; } }
-.org { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
-.org .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
-h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; text-wrap: balance; }
-h1 em { font-style: normal; color: var(--brand); }
-.lead { margin: 0; color: var(--muted); max-width: 40em; text-wrap: pretty; }
-.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-.stat { background: var(--surface); border-radius: 16px; padding: 10px 18px; box-shadow: var(--sh1); display: grid; min-width: 130px; }
-.stat b { font-size: 24px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--brand); }
-.stat span { font-size: 13px; color: var(--muted); font-weight: 500; }
-.stat.gold b { color: var(--gold-deep); }
-
-/* section heads */
-.sec { display: grid; gap: 12px; }
-.sec-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
-.sec-h small { font-size: 13px; font-weight: 500; color: var(--muted); }
-
-/* hall of fame */
-.hall-list { list-style: none; margin: 0; padding: 2px 2px 8px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(172px, 1fr); gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; }
-.hall-card {
-  width: 100%; height: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; scroll-snap-align: start;
-  background: linear-gradient(180deg, var(--gold-soft) 0%, var(--surface) 70%); border: 0; border-radius: 18px; padding: 14px 14px 12px; box-shadow: var(--sh1);
-  display: grid; gap: 2px; align-content: start; position: relative; overflow: hidden;
+/* app frame: slim top bar + full-height map; nothing to scroll on the page itself */
+.app { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
+.bar {
+  display: flex; align-items: center; gap: 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(100deg, var(--hero1), var(--hero2) 60%, var(--hero3)); position: relative; z-index: 5;
 }
-.hall-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--gold); }
-.hall-card:disabled { cursor: default; }
-.hall-card .top-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
-.hall-card .em { font-size: 20px; }
-.hall-card .nm { font-size: 16px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
-.hall-card .yr { font-size: 13px; color: var(--gold-deep); font-weight: 700; }
-.hall-card .sm { font-size: 12px; color: var(--faint); }
+.bar .logo { width: 40px; height: 40px; border-radius: 13px; background: var(--surface); display: grid; place-items: center; font-size: 22px; box-shadow: var(--sh1); flex: none; }
+.bar .ttl { display: grid; min-width: 0; }
+.bar .org { font-size: 11.5px; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar h1 { font-size: 21px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; white-space: nowrap; }
+.bar h1 em { font-style: normal; color: var(--brand); }
+.bar .stats { display: flex; gap: 8px; margin-left: auto; }
+.stat { background: var(--surface); border-radius: 999px; padding: 6px 14px; box-shadow: var(--sh1); font-size: 13px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.stat b { color: var(--brand); font-weight: 800; font-size: 15px; margin-left: 3px; }
+.stat.gold b { color: var(--gold-deep); }
+.barbtn { height: 40px; border: 0; border-radius: 12px; background: var(--surface); color: var(--ink); font: 700 14px var(--f); padding: 0 14px; cursor: pointer; box-shadow: var(--sh1); display: inline-flex; align-items: center; gap: 6px; flex: none; }
 
-/* explorer */
-.explorer { display: grid; gap: 16px; align-items: start; }
-.mapcol { display: grid; gap: 12px; min-width: 0; }
-.panel { background: var(--surface); border-radius: 20px; box-shadow: var(--sh1); padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.main { position: relative; min-height: 0; display: grid; grid-template-columns: 380px minmax(0, 1fr); }
+
+/* side panel (desktop) / bottom sheet (phone) */
+.panel { background: var(--surface); display: grid; grid-template-rows: auto 1fr; min-height: 0; box-shadow: var(--sh1); z-index: 3; }
+.panel-top { padding: 14px 16px 10px; display: grid; gap: 10px; border-bottom: 1px solid var(--line2); }
+.grip { display: none; }
 .search { display: flex; align-items: center; gap: 8px; background: var(--line2); border-radius: 12px; padding: 0 12px; height: 46px; }
 .search svg { flex: none; color: var(--faint); }
 .search input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); outline: none; height: 100%; }
@@ -118,40 +96,72 @@ h1 em { font-style: normal; color: var(--brand); }
 .panel-h { display: flex; align-items: baseline; gap: 8px; }
 .panel-h h2 { font-size: 17px; font-weight: 800; }
 .panel-h span { font-size: 13px; color: var(--muted); }
-.empty { color: var(--muted); font-size: 14px; padding: 8px 2px; margin: 0; }
+.panel-body > * { min-width: 0; }
+.panel-body { overflow-y: auto; overflow-x: hidden; padding: 8px 10px 20px; display: grid; gap: 14px; align-content: start; overscroll-behavior: contain; }
+.empty { color: var(--muted); font-size: 14px; padding: 8px 6px; margin: 0; }
+.sub-h { font-size: 13.5px; font-weight: 800; color: var(--gold-deep); display: flex; align-items: center; gap: 6px; padding: 4px 6px 0; }
+.sub-h.plain-h { color: var(--muted); }
 
-.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; }
+.hall-list { list-style: none; margin: 0; padding: 2px 4px 6px; display: grid; grid-auto-flow: column; grid-auto-columns: 150px; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+.hall-card {
+  width: 100%; height: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  background: linear-gradient(180deg, var(--gold-soft) 0%, var(--surface) 80%); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 14px; padding: 10px 11px;
+  display: grid; gap: 1px; align-content: start;
+}
+.hall-card:disabled { cursor: default; }
+.hall-card .top-row { font-size: 18px; margin-bottom: 2px; }
+.hall-card .nm { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+.hall-card .yr { font-size: 12.5px; color: var(--gold-deep); font-weight: 700; }
+.hall-card .sm { font-size: 11.5px; color: var(--faint); }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.item { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; text-align: left; width: 100%; font: inherit; color: inherit; cursor: pointer; background: transparent; border: 0; border-radius: 14px; padding: 9px 8px; }
+.item:hover { background: var(--line2); }
+.item .num { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: color-mix(in srgb, var(--c) 20%, var(--surface)); }
+.item .nm { font-size: 16px; font-weight: 700; line-height: 1.35; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; letter-spacing: -.01em; }
+.item .ten-b { font-size: 11px; font-weight: 700; color: var(--gold-deep); background: var(--gold-soft); border-radius: 999px; padding: 1px 7px; }
+.item .sub { font-size: 13px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+.item .since { font-size: 12px; color: var(--faint); }
+.item .out { display: inline-block; margin-top: 3px; font-size: 11px; border-radius: 999px; padding: 1px 8px; background: var(--line2); color: var(--muted); }
+.item[aria-current="true"] { background: var(--brand-soft); }
+li[hidden] { display: none !important; }
+.plain { list-style: none; margin: 0; padding: 0 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+.plain li { background: var(--line2); border-radius: 10px; padding: 5px 10px; font-size: 13.5px; font-weight: 500; }
+.plain li .sm { color: var(--faint); font-size: 12px; margin-left: 6px; font-weight: 400; }
+.foot { font-size: 11.5px; color: var(--faint); padding: 4px 6px; display: grid; gap: 2px; }
+
+/* map area */
+.mapwrap { position: relative; min-width: 0; min-height: 0; background: var(--land); }
+#map { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+#map.dragging { cursor: grabbing; }
+.chips { position: absolute; left: 12px; right: 70px; top: 12px; z-index: 2; display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
   --c: var(--brand);
-  flex: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border: 0; background: color-mix(in srgb, var(--c) 13%, var(--surface)); color: var(--ink2);
-  border-radius: 999px; height: 38px; padding: 0 15px; display: inline-flex; align-items: center; gap: 7px;
+  flex: none; font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; border: 0; background: var(--surface); color: var(--ink2);
+  border-radius: 999px; height: 40px; padding: 0 15px; display: inline-flex; align-items: center; gap: 7px; box-shadow: var(--sh1);
 }
-.chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 .chip .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 500; }
-.chip[aria-pressed="true"] { background: var(--c); color: #fff; box-shadow: 0 3px 10px color-mix(in srgb, var(--c) 35%, transparent); }
+.chip[aria-pressed="true"] { background: var(--c); color: #fff; box-shadow: 0 3px 10px color-mix(in srgb, var(--c) 40%, transparent); }
 .chip[aria-pressed="true"] .dot { background: #fff; }
-.chip[aria-pressed="true"] .n { color: inherit; opacity: .7; }
-.chip:focus-visible, .mapbtn:focus-visible, .item:focus-visible, .hall-card:focus-visible, .go:focus-visible, .copy:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .85; }
+.chip:focus-visible, .mapbtn:focus-visible, .item:focus-visible, .hall-card:focus-visible, .go:focus-visible, .copy:focus-visible, .barbtn:focus-visible, .x:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-/* map */
-.mapbox { position: relative; border-radius: 20px; overflow: hidden; background: var(--land); box-shadow: var(--sh1); aspect-ratio: 1 / 1.05; }
-#map { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
-#map.dragging { cursor: grabbing; }
-.mapctl { position: absolute; right: 12px; top: 12px; display: grid; gap: 8px; justify-items: end; }
+.mapctl { position: absolute; right: 12px; top: 12px; z-index: 2; display: grid; gap: 8px; justify-items: end; }
 .zoomgrp { display: grid; background: var(--surface); border-radius: 12px; box-shadow: var(--sh1); overflow: hidden; }
 .zoomgrp .mapbtn { box-shadow: none; border-radius: 0; }
 .zoomgrp .mapbtn + .mapbtn { border-top: 1px solid var(--line); }
-.mapbtn { width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--surface); color: var(--ink); font: 500 22px/1 var(--f); cursor: pointer; display: grid; place-items: center; box-shadow: var(--sh1); }
-.mapbtn.wide { width: auto; padding: 0 14px; font-size: 13.5px; font-weight: 700; height: 38px; }
-.legend { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; align-items: center; background: var(--surface); border-radius: 999px; padding: 5px 12px 5px 8px; font-size: 12px; color: var(--muted); box-shadow: var(--sh1); max-width: calc(100% - 24px); }
+.mapbtn { width: 46px; height: 46px; border: 0; border-radius: 12px; background: var(--surface); color: var(--ink); font: 500 24px/1 var(--f); cursor: pointer; display: grid; place-items: center; box-shadow: var(--sh1); }
+.mapbtn.wide { width: auto; padding: 0 14px; font-size: 13.5px; font-weight: 700; height: 40px; }
+.legend { position: absolute; left: 12px; bottom: 12px; z-index: 1; display: flex; gap: 6px; align-items: center; background: var(--surface); border-radius: 999px; padding: 5px 12px 5px 8px; font-size: 12px; color: var(--muted); box-shadow: var(--sh1); max-width: calc(100% - 24px); }
+
 .road-label { font: 500 13px var(--f); fill: var(--label); paint-order: stroke; stroke: var(--land); stroke-width: 4px; pointer-events: none; letter-spacing: .12em; }
 .lm-label { font: 500 12px var(--f); fill: var(--lm-ink); paint-order: stroke; stroke: var(--land); stroke-width: 4px; pointer-events: none; }
 .lm-label.big { font-size: 14px; font-weight: 700; fill: var(--ink2); }
 .lm .ico-w, .far-lm .ico-w { fill: var(--land); }
 #g-lm.off { display: none; }
 #lmtoggle[aria-pressed="false"] { color: var(--faint); }
-
 .pin { cursor: pointer; }
 .pin .ring { fill: var(--surface); stroke-width: 3; }
 .pin .tip { stroke: none; }
@@ -170,7 +180,6 @@ h1 em { font-style: normal; color: var(--brand); }
   .pin .bob { transition: transform .18s ease; transform-box: fill-box; transform-origin: 50% 100%; }
   .pin:hover .bob, .pin.sel .bob { transform: scale(1.15); }
 }
-
 .wr-case { fill: none; stroke: var(--road-case); stroke-linecap: round; stroke-linejoin: round; }
 .wr { fill: none; stroke: var(--road); stroke-linecap: round; stroke-linejoin: round; }
 .wr.big { stroke: var(--road-big); }
@@ -191,16 +200,17 @@ h1 em { font-style: normal; color: var(--brand); }
 .cluster .tag-t { font: 700 13px var(--f); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
 #g-far.off, #g-place.off { display: none !important; }
 
-/* store card */
-.card { background: var(--surface); border-radius: 20px; padding: 18px; display: grid; gap: 12px; box-shadow: var(--sh2), inset 0 5px 0 var(--c); }
-.card[hidden] { display: none !important; }
-.card .head { display: flex; gap: 12px; align-items: center; }
-.card .av { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; background: color-mix(in srgb, var(--c) 14%, var(--surface)); flex: none; }
-.card h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+/* store card: floats over the map */
+.card { position: absolute; left: 16px; bottom: 16px; z-index: 4; width: min(400px, calc(100% - 32px)); max-height: calc(100% - 90px); overflow: auto;
+  background: var(--surface); border-radius: 20px; padding: 18px; display: grid; gap: 12px; box-shadow: var(--sh2), inset 0 5px 0 var(--c); }
+.card .x { position: absolute; right: 10px; top: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--line2); color: var(--muted); font: 500 20px/1 var(--f); cursor: pointer; }
+.card .head { display: flex; gap: 12px; align-items: center; padding-right: 36px; }
+.card .av { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; background: color-mix(in srgb, var(--c) 18%, var(--surface)); flex: none; }
+.card h2 { font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
 .card .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 3px; }
 .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 2px 9px; background: var(--line2); color: var(--muted); }
 .pill.gold { background: var(--gold-soft); color: var(--gold-deep); font-weight: 700; }
-dl.info { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 14.5px; border-top: 1px solid var(--line2); padding-top: 12px; }
+dl.info { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 5px 16px; font-size: 14.5px; border-top: 1px solid var(--line2); padding-top: 10px; }
 dl.info dt { color: var(--faint); }
 dl.info dd { margin: 0; min-width: 0; overflow-wrap: anywhere; color: var(--ink2); }
 dl.info a { color: var(--c-med); font-weight: 700; text-decoration: none; }
@@ -216,124 +226,124 @@ dl.info a { color: var(--c-med); font-weight: 700; text-decoration: none; }
 .go.google i { background: var(--line2); color: var(--c-med); }
 @media (max-width: 380px) { .go { font-size: 13px; } .go i { display: none; } }
 
-/* list */
-.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.item {
-  display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; text-align: left; width: 100%;
-  font: inherit; color: inherit; cursor: pointer; background: transparent; border: 0; border-radius: 14px; padding: 10px;
-}
-.item:hover { background: var(--line2); }
-.item .num { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: color-mix(in srgb, var(--c) 20%, var(--surface)); }
-.item .nm { font-size: 16px; font-weight: 700; line-height: 1.35; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; letter-spacing: -.01em; }
-.item .ten-b { font-size: 11px; font-weight: 700; color: var(--gold-deep); background: var(--gold-soft); border-radius: 999px; padding: 1px 7px; }
-.item .sub { font-size: 13px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
-.item .since { font-size: 12px; color: var(--faint); }
-.item .out { display: inline-block; margin-top: 3px; font-size: 11px; border-radius: 999px; padding: 1px 8px; background: var(--line2); color: var(--muted); }
-.item[aria-current="true"] { background: var(--brand-soft); }
-li[hidden] { display: none !important; }
-.na { border-top: 1px solid var(--line2); padding-top: 12px; display: grid; gap: 8px; }
-.na h3 { font-size: 14px; font-weight: 700; color: var(--muted); }
-.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.plain li { background: var(--line2); border-radius: 10px; padding: 5px 10px; font-size: 13.5px; font-weight: 500; }
-.plain li .sm { color: var(--faint); font-size: 12px; margin-left: 6px; font-weight: 400; }
+/* QR window */
+.modal { position: fixed; inset: 0; z-index: 20; background: rgba(30, 20, 15, .45); display: grid; place-items: center; padding: 16px; }
+.share { position: relative; background: var(--surface); border-radius: 24px; padding: 24px; width: min(420px, 100%); display: grid; gap: 12px; justify-items: center; text-align: center; box-shadow: var(--sh2); }
+.share .x { position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--line2); color: var(--muted); font: 500 20px/1 var(--f); cursor: pointer; }
+.share h2 { font-size: 20px; font-weight: 800; }
+.qr { width: 228px; height: 228px; padding: 14px; background: #fff; border-radius: 16px; border: 1px solid var(--line); display: grid; place-items: center; }
+.qr img, .qr canvas { width: 200px !important; height: 200px !important; image-rendering: pixelated; }
+.share p { margin: 0; color: var(--muted); }
+.url { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.url code { font: 700 15px var(--f); background: var(--line2); border-radius: 10px; padding: 8px 12px; overflow-wrap: anywhere; min-width: 0; user-select: all; }
+.copy { font: 700 14px var(--f); border: 0; background: var(--brand); color: #fff; border-radius: 10px; height: 40px; padding: 0 16px; cursor: pointer; }
 
-/* share */
-.share { background: var(--surface); border-radius: 20px; padding: 20px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; box-shadow: var(--sh1); }
-.qr { width: 148px; height: 148px; padding: 10px; background: #fff; border-radius: 14px; border: 1px solid var(--line); display: grid; place-items: center; }
-.qr img, .qr canvas { width: 126px !important; height: 126px !important; image-rendering: pixelated; }
-.share p { margin: 4px 0 0; color: var(--muted); }
-.url { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
-.url code { font: 600 14px var(--f); background: var(--line2); border-radius: 10px; padding: 8px 12px; overflow-wrap: anywhere; min-width: 0; user-select: all; }
-.copy { font: 700 14px var(--f); border: 0; background: var(--brand); color: #fff; border-radius: 10px; height: 38px; padding: 0 14px; cursor: pointer; }
-footer { font-size: 12.5px; color: var(--faint); text-align: center; display: grid; gap: 2px; }
-
-@media (min-width: 960px) {
-  .explorer { grid-template-columns: 380px minmax(0, 1fr); }
-  .panel { order: -1; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
-  .mapbox { aspect-ratio: auto; height: min(640px, calc(100vh - 140px)); }
+/* phone: map fills the screen, list lives in a sheet that slides up */
+@media (max-width: 860px) {
+  .bar { gap: 10px; padding-top: 8px; padding-bottom: 8px; }
+  .bar .logo { width: 36px; height: 36px; font-size: 20px; }
+  .bar h1 { font-size: 18px; }
+  .bar .org { display: none; }
+  .bar .stats { display: none; }
+  .barbtn { margin-left: auto; height: 38px; padding: 0 12px; }
+  .main { grid-template-columns: 1fr; }
+  .panel {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgba(60, 30, 15, .16);
+    height: 76%; transform: translateY(calc(100% - 118px)); transition: transform .25s ease;
+  }
+  .panel.open { transform: none; }
+  .grip { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; padding: 0 2px; width: 100%; }
+  .grip::before { content: ""; position: absolute; left: 50%; top: 7px; width: 42px; height: 5px; border-radius: 3px; background: var(--line); transform: translateX(-50%); }
+  .grip .gt { font-size: 16px; font-weight: 800; }
+  .grip .gt span { color: var(--muted); font-weight: 500; font-size: 13px; margin-left: 6px; }
+  .grip .ga { font-size: 13px; font-weight: 700; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 4px 12px; }
+  .panel-top { padding-top: 20px; position: relative; }
+  .panel-top .panel-h { display: none; }
+  .panel:not(.open) .search { display: none; }
+  .mapctl { top: auto; bottom: 130px; left: 12px; right: 12px; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
+  .mapctl > * { pointer-events: auto; }
+  .mapctl .zoomgrp { order: 3; margin-left: auto; }
+  .mapbtn.wide { height: 38px; font-size: 13px; padding: 0 12px; }
+  .chips { right: 12px; }
+  .legend { display: none; }
+  .card { left: 10px; right: 10px; width: auto; bottom: 128px; max-height: calc(100% - 200px); padding: 16px; }
+  .card h2 { font-size: 19px; }
 }
-@media (max-width: 959px) {
-  .mapcol { order: -1; }
-  .panel .list { max-height: 520px; overflow: auto; }
-}
-@media (max-width: 560px) {
-  .share { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .url { justify-content: center; }
-  .stat { min-width: 0; flex: 1; padding: 10px 12px; }
-}
+@media (prefers-reduced-motion: reduce) { .panel { transition: none; } }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header class="top">
-    <div class="deco emo" aria-hidden="true"><span>🍲</span><span>💊</span><span>🧸</span><span>☕</span><span>🐣</span></div>
-    <span class="org"><span class="dot"></span>울산 남구 신정4동 행정복지센터 · 지역사회보장협의체</span>
-    <h1>우리 동네 <em>착한가게</em> 지도</h1>
-    <p class="lead">착한가게는 매월 매출의 일정액을 꾸준히 기부해서 어려운 이웃을 돕는 가게예요. 우리 동네 착한가게를 이용하면 나눔이 계속 이어져요.</p>
-    <div class="stats">
-      <div class="stat"><b id="st-all"></b><span>착한가게</span></div>
-      <div class="stat gold"><b id="st-ten"></b><span>10년 넘게 나눔</span></div>
+<div class="app">
+  <header class="bar">
+    <span class="logo emo" aria-hidden="true">💗</span>
+    <div class="ttl">
+      <span class="org">울산 남구 신정4동 행정복지센터 · 지역사회보장협의체</span>
+      <h1>신정4동 <em>착한가게</em> 지도</h1>
     </div>
+    <div class="stats">
+      <span class="stat">착한가게<b id="st-all"></b></span>
+      <span class="stat gold">10년 넘게 나눔<b id="st-ten"></b></span>
+    </div>
+    <button class="barbtn" id="openqr" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>QR·주소</button>
   </header>
 
-  <section class="sec" aria-labelledby="hall-h">
-    <h2 class="sec-h" id="hall-h">
-      <svg width="24" height="20" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 20 L1 6 L9 12 L15 2 L21 12 L29 6 L27 20 Z" fill="var(--gold)" stroke="var(--gold-deep)" stroke-width="2" stroke-linejoin="round"/></svg>
-      10년 넘게 나눔을 이어온 가게 <small id="hall-n"></small>
-    </h2>
-    <ul class="hall-list" id="hall"></ul>
-  </section>
-
-  <section class="explorer" aria-label="착한가게 찾기">
-    <div class="mapcol">
-      <div class="chips" id="chips" role="group" aria-label="업종별 보기"></div>
-      <div class="mapbox">
-        <svg id="map" viewBox="0 0 1000 660" role="img" aria-label="신정4동 착한가게 위치 지도">
-          <g id="g-wide"></g><g id="g-park"></g><g id="g-case"></g><g id="g-road"></g><g id="g-label"></g><g id="g-place"></g><g id="g-lm"></g><g id="g-far"></g><g id="g-pins"></g>
-        </svg>
-        <div class="mapctl">
-          <div class="zoomgrp">
-            <button class="mapbtn" id="zin" type="button" aria-label="확대">+</button>
-            <button class="mapbtn" id="zout" type="button" aria-label="축소">−</button>
-          </div>
-          <button class="mapbtn wide" id="zreset" type="button">신정4동 전체</button>
-          <button class="mapbtn wide" id="lmtoggle" type="button" aria-pressed="true">주변 장소</button>
-        </div>
-        <div class="legend"><svg width="16" height="14" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 20 L1 6 L9 12 L15 2 L21 12 L29 6 L27 20 Z" fill="var(--gold)" stroke="var(--gold-deep)" stroke-width="2" stroke-linejoin="round"/></svg>10년 넘게 나눔 · − 누르면 울산 시내까지</div>
+  <main class="main">
+    <aside class="panel" id="panel" aria-label="착한가게 목록">
+      <div class="panel-top">
+        <button class="grip" id="grip" type="button" aria-expanded="false"><span class="gt">착한가게 목록<span id="count2"></span></span><span class="ga" id="grip-a">목록 펼치기</span></button>
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="가게 이름·업종으로 찾기 (예: 치킨, 약국)" aria-label="가게 찾기">
+        </label>
+        <div class="panel-h"><h2>착한가게 목록</h2><span id="count"></span></div>
       </div>
-      <div class="card" id="card" hidden aria-live="polite"></div>
-    </div>
-
-    <aside class="panel">
-      <label class="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="가게 이름·업종으로 찾기 (예: 치킨, 약국)" aria-label="가게 찾기">
-      </label>
-      <div class="panel-h"><h2>착한가게 목록</h2><span id="count"></span></div>
-      <ul class="list" id="list"></ul>
-      <p class="empty" id="empty" hidden>찾는 가게가 없어요. 다른 말로 찾아보세요.</p>
-      <div class="na">
-        <h3>위치 확인 중인 착한가게</h3>
-        <ul class="plain" id="noaddr"></ul>
+      <div class="panel-body">
+        <ul class="list" id="list"></ul>
+        <p class="empty" id="empty" hidden>찾는 가게가 없어요. 다른 말로 찾아보세요.</p>
+        <div>
+          <h3 class="sub-h"><svg width="18" height="15" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 20 L1 6 L9 12 L15 2 L21 12 L29 6 L27 20 Z" fill="var(--gold)" stroke="var(--gold-deep)" stroke-width="2" stroke-linejoin="round"/></svg>10년 넘게 나눔을 이어온 가게 <span id="hall-n"></span></h3>
+          <ul class="hall-list" id="hall"></ul>
+        </div>
+        <div>
+          <h3 class="sub-h plain-h">위치 확인 중인 착한가게</h3>
+          <ul class="plain" id="noaddr"></ul>
+        </div>
+        <div class="foot">
+          <div>착한가게는 매월 매출의 일정액을 꾸준히 기부해 어려운 이웃을 돕는 가게예요.</div>
+          <div>자료 기준일 2026년 9월 말 · 방문 전에 전화로 확인해 주세요.</div>
+          <div>바탕 지도 도로 © OpenStreetMap 기여자 · 문의 신정4동 행정복지센터</div>
+        </div>
       </div>
     </aside>
-  </section>
 
-  <section class="share" aria-labelledby="qr-h">
+    <section class="mapwrap" aria-label="지도">
+      <svg id="map" viewBox="0 0 1000 660" role="img" aria-label="신정4동 착한가게 위치 지도">
+        <g id="g-wide"></g><g id="g-park"></g><g id="g-case"></g><g id="g-road"></g><g id="g-label"></g><g id="g-place"></g><g id="g-lm"></g><g id="g-far"></g><g id="g-pins"></g>
+      </svg>
+      <div class="chips" id="chips" role="group" aria-label="업종별 보기"></div>
+      <div class="mapctl">
+        <div class="zoomgrp">
+          <button class="mapbtn" id="zin" type="button" aria-label="확대">+</button>
+          <button class="mapbtn" id="zout" type="button" aria-label="축소">−</button>
+        </div>
+        <button class="mapbtn wide" id="zreset" type="button">신정4동 전체</button>
+        <button class="mapbtn wide" id="lmtoggle" type="button" aria-pressed="true">주변 장소</button>
+      </div>
+      <div class="legend"><svg width="16" height="14" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 20 L1 6 L9 12 L15 2 L21 12 L29 6 L27 20 Z" fill="var(--gold)" stroke="var(--gold-deep)" stroke-width="2" stroke-linejoin="round"/></svg>10년 넘게 나눔 · − 누르면 울산 시내까지</div>
+      <div class="card" id="card" hidden aria-live="polite"></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="qrmodal" hidden>
+  <section class="share" role="dialog" aria-modal="true" aria-labelledby="qr-h">
+    <button class="x" id="closeqr" type="button" aria-label="닫기">×</button>
+    <h2 id="qr-h">휴대폰으로 보기</h2>
     <div class="qr" id="qr" aria-label="이 지도로 연결되는 QR 코드"></div>
-    <div>
-      <h2 class="sec-h" id="qr-h">휴대폰으로 보기</h2>
-      <p>휴대폰 카메라로 QR 코드를 찍으면 이 지도가 바로 열려요. 앱 설치나 로그인은 필요 없어요.</p>
-      <div class="url"><code id="url"></code><button class="copy" id="copy" type="button">주소 복사</button></div>
-    </div>
+    <p>휴대폰 카메라로 QR 코드를 찍으면 이 지도가 바로 열려요.<br>앱 설치나 로그인은 필요 없어요.</p>
+    <div class="url"><code id="url"></code><button class="copy" id="copy" type="button">주소 복사</button></div>
   </section>
-
-  <footer>
-    <div>자료 기준일 2026년 9월 말 · 가게 사정에 따라 정보가 바뀔 수 있으니 방문 전에 전화로 확인해 주세요.</div>
-    <div>바탕 지도 도로 © OpenStreetMap 기여자 · 위치 연결 네이버 지도 · 카카오맵 · 구글 지도</div>
-    <div>문의 신정4동 행정복지센터</div>
-  </footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -594,11 +604,15 @@ const cluster = el("g", { class: "cluster", role: "button", tabindex: "0", "aria
 const FULL = (() => { const xs = core.map((s) => pos[s.no].x).concat(LANDMARKS.filter((l) => l.big).map((l) => l.px - 10)), ys = core.map((s) => pos[s.no].y); return { x0: Math.min(...xs) - 50, x1: Math.max(...xs) + 50, y0: Math.min(...ys) - 70, y1: Math.max(...ys) + 30 }; })();
 let vb, BASEW = 1000;
 function fitAll() {
-  const r = svg.clientWidth && svg.clientHeight ? svg.clientHeight / svg.clientWidth : 0.66;
+  // fit the shops into the part of the map not covered by the chips (top) and the phone list sheet (bottom)
+  const CW = svg.clientWidth || 1000, CH = svg.clientHeight || 660;
+  const padT = 56, padB = innerWidth <= 860 ? 120 : 0, effH = Math.max(120, CH - padT - padB);
+  const r = effH / CW;
   let w = FULL.x1 - FULL.x0, h = FULL.y1 - FULL.y0;
   if (h / w < r) h = w * r; else w = h / r;
   BASEW = w;
-  vb = { x: (FULL.x0 + FULL.x1) / 2 - w / 2, y: (FULL.y0 + FULL.y1) / 2 - h / 2, w, h }; apply(); relayout();
+  const k = h / effH;
+  vb = { x: (FULL.x0 + FULL.x1) / 2 - w / 2, y: (FULL.y0 + FULL.y1) / 2 - h / 2 - padT * k, w, h: CH * k }; apply(); relayout();
 }
 function apply() { svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
 // keep pins and names the same size on screen while the map zooms
@@ -718,6 +732,7 @@ function applyFilter() {
     if (pinEls[s.no]) pinEls[s.no].classList.toggle("dim", !on);
   }
   document.getElementById("count").textContent = `${n}곳`;
+  document.getElementById("count2").textContent = `${n}곳`;
   document.getElementById("empty").hidden = n > 0;
 }
 qEl.addEventListener("input", applyFilter);
@@ -749,6 +764,7 @@ function select(no, fromList) {
   if (s.addrNote) notes.push(s.addrNote);
   card.style.setProperty("--c", s.ten ? "var(--gold)" : `var(${catVar(s.cat)})`);
   card.innerHTML = `
+    <button class="x" type="button" aria-label="닫기">×</button>
     <div class="head"><span class="av emo" aria-hidden="true">${emo(s)}</span><div><h2></h2>
     <div class="badges"><span class="pill">${s.cat}${OUTSIDE[s.no] ? " · " + OUTSIDE[s.no] : ""}</span>${s.ten ? '<span class="pill gold">10년 넘게 나눔 중</span>' : ""}</div></div></div>
     <dl class="info">
@@ -779,14 +795,33 @@ function select(no, fromList) {
   card.querySelector(".go.naver").href = s.link;
   card.querySelector(".go.kakao").href = s.kakao;
   card.querySelector(".go.google").href = s.google;
-  card.hidden = false;
-  const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  card.querySelector(".x").onclick = closeCard;
+  card.hidden = false; card.scrollTop = 0;
   if (fromList && pinEls[no]) {
-    const p = pos[no]; const w = Math.min(vb.w, OUTSIDE[no] ? BASEW * 2 : svg.clientWidth * 0.7), h = vb.h * (w / vb.w);
-    vb = { x: p.x - w / 2, y: p.y - 26 - h / 2, w, h }; apply(); relayout();
-    document.querySelector(".mapbox").scrollIntoView({ behavior: smooth, block: "start" });
-  } else card.scrollIntoView({ block: "nearest", behavior: smooth });
+    setSheet(false);
+    const phone = innerWidth <= 860;
+    const p = pos[no]; const w = Math.min(vb.w, OUTSIDE[no] ? BASEW * 2 : svg.clientWidth * (phone ? 0.9 : 0.7)), h = vb.h * (w / vb.w);
+    // keep the pin above the floating card
+    vb = { x: p.x - w / 2 + (phone ? 0 : w * 0.12), y: p.y - 26 - h * (phone ? 0.28 : 0.38), w, h }; apply(); relayout();
+  }
 }
+function closeCard() {
+  card.hidden = true;
+  if (current && pinEls[current]) pinEls[current].classList.remove("sel");
+  if (current && itemEls[current]) itemEls[current].firstChild.removeAttribute("aria-current");
+  current = null;
+}
+// phone bottom sheet
+const panel = document.getElementById("panel"), grip = document.getElementById("grip");
+function setSheet(open) { panel.classList.toggle("open", open); grip.setAttribute("aria-expanded", String(open)); document.getElementById("grip-a").textContent = open ? "지도 보기" : "목록 펼치기"; }
+grip.onclick = () => setSheet(!panel.classList.contains("open"));
+qEl.addEventListener("focus", () => setSheet(true));
+// QR window
+const qrm = document.getElementById("qrmodal");
+document.getElementById("openqr").onclick = () => { qrm.hidden = false; document.getElementById("closeqr").focus(); };
+document.getElementById("closeqr").onclick = () => { qrm.hidden = true; };
+qrm.addEventListener("click", (e) => { if (e.target === qrm) qrm.hidden = true; });
+addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!qrm.hidden) qrm.hidden = true; else if (!card.hidden) closeCard(); } });
 
 // share
 document.getElementById("url").textContent = SITE;
@@ -800,7 +835,7 @@ document.getElementById("copy").addEventListener("click", (e) => {
 });
 
 renderChips(); applyFilter(); fitAll();
-addEventListener("resize", () => { if (!current) fitAll(); });
+let rsz; addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(() => { if (!current) fitAll(); else relayout(); }, 120); });
 </script>
 
 </body>
